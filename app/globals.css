@@ -2983,10 +2983,11 @@ svg {
   width: min(100%, 28rem);
   max-width: 100%;
   margin: 0 0 var(--space-4);
-  padding: var(--space-3);
-  border: 1px solid var(--copper);
+  padding: 0;
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: #f4efe8;
+  background: #1a1714;
+  overflow: hidden;
 }
 
 .gear-photo-frame .gear-photo {
@@ -2994,7 +2995,8 @@ svg {
   width: 100%;
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius-sm);
+  aspect-ratio: 1/1;
+  border-radius: 0;
 }
 
 .gear .gear-specs {
