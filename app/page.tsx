@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { UcButton } from "@/components/UnderConstruction";
 import { ProvisionalMark } from "@/components/ProvisionalMark";
 import { chargedIndividually, headline, siteMeta, statusRows } from "@/lib/fleet";
 import { IR_UNIT } from "@/lib/ir";
@@ -48,11 +47,10 @@ export default function HomePage() {
             <p>Notes on what I fly, and the experiments that did not work out.</p>
             <span className="go">Open Drone Builds →</span>
           </Link>
-          <Link className="card section-card is-stub" href="/gear/">
+          <Link className="card section-card" href="/gear/">
             <h3>Suggested Equipment</h3>
-            <UcButton />
             <p>A short list of gear I&apos;d actually recommend.</p>
-            <span className="go">Preview →</span>
+            <span className="go">Open Gear →</span>
           </Link>
           <Link className="card section-card" href="/howtos/">
             <h3>HOWTOs</h3>
