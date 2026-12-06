@@ -3,8 +3,8 @@ title: Divimath Goggle 2
 order: 4
 price: $1,299.00 (checked Dec 6, 2026)
 buy: https://www.divimath.com/products/divimath-goggle-2
-image:
-imageAlt:
+image: /gear/divimath-goggle-2.webp
+imageAlt: Divimath Goggle 2, three-quarter view
 ---
 
 # Divimath Goggle 2

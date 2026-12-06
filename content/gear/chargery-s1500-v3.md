@@ -3,8 +3,8 @@ title: Chargery S1500 V3
 order: 1
 price: $279.99 (checked Dec 6, 2026)
 buy: https://www.progressiverc.com/products/chargery-s1500-power-supply
-image:
-imageAlt:
+image: /gear/chargery-s1500-v3.webp
+imageAlt: Chargery S1500 V3 power supply, three-quarter view
 ---
 
 # Chargery S1500 V3

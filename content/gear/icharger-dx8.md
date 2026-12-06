@@ -4,8 +4,8 @@ order: 2
 quantity: x2
 price: $249.99 (checked Dec 6, 2026)
 buy: https://www.progressiverc.com/collections/lipo-chargers/products/icharger-dx8
-image:
-imageAlt:
+image: /gear/icharger-dx8.webp
+imageAlt: iCharger DX8 charger, top view
 ---
 
 # iCharger DX8

@@ -2979,15 +2979,22 @@ svg {
   font-size: var(--text-mono);
 }
 
-.gear-photo {
+.gear-photo-frame {
+  width: min(100%, 28rem);
+  max-width: 100%;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid var(--copper);
+  border-radius: var(--radius-md);
+  background: #f4efe8;
+}
+
+.gear-photo-frame .gear-photo {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
   height: auto;
-  margin: 0 0 var(--space-4);
-  border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  background: var(--bg);
 }
 
 .gear .gear-specs {

@@ -4,8 +4,8 @@ order: 3
 quantity: x4
 price: $37.99 (checked Dec 6, 2026)
 buy: https://www.hglrc.com/collections/charger/products/hglrc-thor-6-port-lipo-battery-balance-charger-board-pro-40a-xt60-xt30-plug-2-6s-integrated-with-lipo-discharger-for-imax-b6-isdt-q6-nano-hota-d6-pro-p6
-image:
-imageAlt:
+image: /gear/hglrc-thor-6-port.webp
+imageAlt: HGLRC Thor 6 Port Balance Board Pro, three-quarter view
 ---
 
 # HGLRC Thor 6 Port Balance Board Pro

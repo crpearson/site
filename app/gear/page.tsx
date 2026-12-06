@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Panel } from "@/components/Panel";
 import { gearIntro, listGear } from "@/lib/gear";
 
@@ -22,7 +23,18 @@ export default function GearPage() {
           <Panel key={item.slug} title={item.title} titleId={item.titleId} accent="copper">
             {item.quantity ? <p className="gear-qty">{item.quantity}</p> : null}
             {item.image ? (
-              <img className="gear-photo" src={item.image.src} alt={item.image.alt} />
+              <div className="gear-photo-frame">
+                <Image
+                  className="gear-photo"
+                  src={item.image.src}
+                  alt={item.image.alt}
+                  width={item.image.width}
+                  height={item.image.height}
+                  sizes="(max-width: 760px) 100vw, 448px"
+                  unoptimized
+                  style={{ width: "100%", height: "auto" }}
+                />
+              </div>
             ) : null}
             <div className="md-body">
               <p>{item.blurb}</p>

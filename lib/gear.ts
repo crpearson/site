@@ -4,7 +4,8 @@ import { slugify } from "@/lib/methodology";
 
 /**
  * Optional `image` and `imageAlt` on a gear note: a path under `public/` plus alt text.
- * Set both to show the owner's photo; leave both empty and the page renders nothing and reserves no space.
+ * Set both to show the photo in a light card with a copper border. Width and height come from the file.
+ * Leave both empty and the page renders nothing and reserves no space.
  */
 
 export type GearSpec = {
@@ -15,6 +16,8 @@ export type GearSpec = {
 export type GearImage = {
   src: string;
   alt: string;
+  width: number;
+  height: number;
 };
 
 export type GearItem = {
@@ -148,6 +151,67 @@ function splitNote(body: string, file: string, title: string): { blurb: string; 
   return { blurb, specs: parseSpecs(table, file) };
 }
 
+function jpegSize(buffer: Buffer, file: string): { width: number; height: number } {
+  let offset = 2;
+  while (offset + 9 < buffer.length) {
+    if (buffer[offset] !== 0xff) {
+      offset += 1;
+      continue;
+    }
+    const marker = buffer[offset + 1];
+    if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+      return { height: buffer.readUInt16BE(offset + 5), width: buffer.readUInt16BE(offset + 7) };
+    }
+    if (marker === 0xd8 || marker === 0xd9 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      offset += 2;
+      continue;
+    }
+    offset += 2 + buffer.readUInt16BE(offset + 2);
+  }
+  throw new Error(`${file} image is missing its size`);
+}
+
+function webpSize(buffer: Buffer, file: string): { width: number; height: number } {
+  let offset = 12;
+  while (offset + 8 <= buffer.length) {
+    const tag = buffer.toString("ascii", offset, offset + 4);
+    const size = buffer.readUInt32LE(offset + 4);
+    const data = offset + 8;
+    if (tag === "VP8X" && data + 10 <= buffer.length) {
+      return {
+        width: 1 + buffer.readUIntLE(data + 4, 3),
+        height: 1 + buffer.readUIntLE(data + 7, 3),
+      };
+    }
+    if (tag === "VP8 " && data + 10 <= buffer.length) {
+      return {
+        width: buffer.readUInt16LE(data + 6) & 0x3fff,
+        height: buffer.readUInt16LE(data + 8) & 0x3fff,
+      };
+    }
+    if (tag === "VP8L" && data + 5 <= buffer.length) {
+      const bits = buffer.readUInt32LE(data + 1);
+      return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+    }
+    offset += 8 + size + (size & 1);
+  }
+  throw new Error(`${file} image is missing its size`);
+}
+
+function pngSize(buffer: Buffer, file: string): { width: number; height: number } {
+  if (buffer.toString("ascii", 12, 16) !== "IHDR") throw new Error(`${file} image is missing its size`);
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+function imageSize(buffer: Buffer, file: string): { width: number; height: number } {
+  if (buffer[0] === 0xff && buffer[1] === 0xd8) return jpegSize(buffer, file);
+  if (buffer.toString("ascii", 0, 4) === "RIFF" && buffer.toString("ascii", 8, 12) === "WEBP") {
+    return webpSize(buffer, file);
+  }
+  if (buffer[0] === 0x89 && buffer.toString("ascii", 1, 4) === "PNG") return pngSize(buffer, file);
+  throw new Error(`${file} image must be a webp, jpeg, or png`);
+}
+
 function gearImage(data: Record<string, string>, file: string): GearImage | null {
   const src = data.image?.trim() ?? "";
   const alt = data.imageAlt?.trim() ?? "";
@@ -159,7 +223,9 @@ function gearImage(data: Record<string, string>, file: string): GearImage | null
   const root = path.resolve(process.cwd(), "public") + path.sep;
   const abs = path.resolve(process.cwd(), "public", src.replace(/^\/+/, ""));
   if (!abs.startsWith(root) || !existsSync(abs)) throw new Error(`${file} image is missing: ${src}`);
-  return { src, alt };
+  const size = imageSize(readFileSync(abs), file);
+  if (size.width < 1 || size.height < 1) throw new Error(`${file} image has a bad size`);
+  return { src, alt, width: size.width, height: size.height };
 }
 
 function loadGear(file: string): GearItem {
