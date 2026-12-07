@@ -35,7 +35,7 @@ export type GearItem = {
 
 const INTRO = "The gear I actually use, and what I think of it.";
 
-const PRICE = /^\$\d{1,3}(?:,\d{3})*(?:\.\d{2}) \(checked Dec 6, 2026\)$/;
+const PRICE = /^\$\d{1,3}(?:,\d{3})*(?:\.\d{2}) \(checked Dec [67], 2026\)$/;
 
 const APPROVED: Record<
   string,
@@ -86,6 +86,24 @@ const APPROVED: Record<
     buyUrl: "https://truerc.com/55247-x-air-58-mk-ii-pair-hdzero-goggles",
     blurb:
       "These are my goggle antennas: the combo stubby set in RHCP. I like them because they're designed and made in Quebec, Canada, not China. TrueRC is widely regarded as a high-quality antenna maker, known for high gain, and it tests every antenna for SWR, impedance and radiation pattern before it ships. The X-AIR patch sits low on the goggles and slides right onto the rails, and the knurled SMA connectors tighten by hand.",
+  },
+  "radiosky-v12-cnc-max-brown-gold": {
+    order: 6,
+    title: "Radiosky V12 CNC MAX transmitter",
+    quantity: null,
+    price: "$209.99 (checked Dec 7, 2026)",
+    buyUrl: "https://shop.crashcartfpv.com/products/helloradiosky-v12-cncmax-radio-transmitter-mode-2?variant=67701836152981",
+    blurb:
+      "This is the radio I'm flying most right now, mostly so I can get used to it. It's compact, so it's easy to toss in a bag for a trip. It's dual-band ELRS. It doesn't do Gemini, which would be nice, but I don't need it. The gimbals are a different size from the ones on my TX15 Max, so switching between the two takes a little adjustment. I'm keeping both.",
+  },
+  "radiomaster-tx15-max-elrs-m2": {
+    order: 7,
+    title: "RadioMaster TX15 MAX transmitter",
+    quantity: null,
+    price: "$219.99 (checked Dec 7, 2026)",
+    buyUrl: "https://radiomasterrc.com/products/tx15-max-radio-controller-elrs-m2?variant=46617624051904",
+    blurb:
+      "This is just about the perfect full-sized transmitter. It's dual-band ELRS, and the full-size JR module bay is handy if you fly different systems. I've used Crossfire for long range, but I'm moving to ELRS 900 MHz only. Like the V12, it doesn't do Gemini, which would be nice but isn't required. The gimbals feel different from the V12's, but it only takes a little adjustment to go back and forth, and I keep both in the rotation.",
   },
 };
 
