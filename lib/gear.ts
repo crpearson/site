@@ -78,6 +78,15 @@ const APPROVED: Record<
     blurb:
       "These goggles are NDAA compliant, which matters to me. In this hobby it's hard to find gear that isn't made in China, so when a good option exists, I'll pay a little more for it. Beyond that, they're a Swiss Army knife. My main video system is HDZero digital, and these are my go-to goggles for it. When I want analog, I use the analog receiver. Right now that's for whoops, and maybe soon for a high-power long-range analog rig I've got coming up. One pair of goggles covers all of it.",
   },
+  "truerc-x-air-58-mk-ii-hdzero": {
+    order: 5,
+    title: "TrueRC X-AIR 5.8 MK II goggle antennas",
+    quantity: null,
+    price: "$89.99 (checked Dec 6, 2026)",
+    buyUrl: "https://truerc.com/55247-x-air-58-mk-ii-pair-hdzero-goggles",
+    blurb:
+      "These are my goggle antennas: the combo stubby set in RHCP. I like them because they're designed and made in Quebec, Canada, not China. TrueRC is widely regarded as a high-quality antenna maker, known for high gain, and it tests every antenna for SWR, impedance and radiation pattern before it ships. The X-AIR patch sits low on the goggles and slides right onto the rails, and the knurled SMA connectors tighten by hand.",
+  },
 };
 
 function assertPublicCopy(text: string, where: string) {
