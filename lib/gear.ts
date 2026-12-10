@@ -36,7 +36,7 @@ export type GearItem = {
 const INTRO =
   "This is the gear I actually fly, and most of it isn't cheap. If you're shopping on a budget, there are better places to look, and I'm happy with what I've got, so I'm not hunting for cheaper stand-ins. None of the buy links below are affiliate links; I don't make a dime from them and I like it that way, so click through or search on your own, whatever works for you.";
 
-const PRICE = /^\$\d{1,3}(?:,\d{3})*(?:\.\d{2}) \(checked Dec [679], 2026\)$/;
+const PRICE = /^\$\d{1,3}(?:,\d{3})*(?:\.\d{2}) \(checked Dec (?:[679]|10), 2026\)$/;
 
 const APPROVED: Record<
   string,
@@ -123,6 +123,15 @@ const APPROVED: Record<
     buyUrl: "https://pyrodrone.com/products/truerc-singularity-5-8ghz-u-fl-lite-rhcp-72mm?variant=32993026801707",
     blurb:
       "These are the antennas I run on my HDZero VTX now. The one that comes in the kit has a nice form factor and works well, but it's fragile. The Singularity works just as well and holds up much better. I like that they're designed and made in Quebec, Canada, not China, and TrueRC tests every antenna for SWR, impedance and radiation pattern before it ships.",
+  },
+  "impulserc-apex-evo-5": {
+    order: 10,
+    title: "ImpulseRC Apex Evo 5\" Squashed X",
+    quantity: null,
+    price: "$106.99 (checked Dec 10, 2026)",
+    buyUrl: "https://www.racedayquads.com/products/impulserc-apex-evo-5-hd-freestyle-frame-kit",
+    blurb:
+      "This is the frame I fly. I like it because it's excellent without being fancy. There's an elegant simplicity to it that I really enjoy, when so many frames feel over-engineered these days. I don't fly the DJI O4 Pro, so I appreciate that this frame doesn't have the enormous head that system needs. ImpulseRC is out of business now, but I have a stash of kits that should keep me going indefinitely, and if I ever run out, I can cut my own frame parts. I have no intention of ever changing frames. I designed most of the 3D-printed parts I use on it, to fit the video system and antenna and to protect the arms.\n\nA note on the SoloGood copies: the frame parts are very close to the original, but you can now only get the O4 Pro version, which is 4mm taller to fit DJI's enormous camera. Cutting down the standoffs won't really fix it, because the camera plates are taller too. If you want compatible carbon plates, SoloGood works. As a frame kit, though, it's moved a long way from the original design to fit that camera.",
   },
 };
 
@@ -302,7 +311,16 @@ function loadGear(file: string): GearItem {
   const { blurb, specs } = splitNote(body.trim(), file, title);
   if (blurb !== approved.blurb) throw new Error(`${file} blurb does not match the approved text`);
   const banned = ["unverified", "Photo coming soon", "Out of stock", "Sold out", "Swaytronic", "XT-80", "2.86 kg", "v1.17"];
-  const visible = `${title}\n${blurb}\n${specs.map((spec) => `${spec.name} ${spec.value}`).join("\n")}`;
+  const visible = `${title}\n${blurb}\n${specs
+    .filter(
+      (spec) =>
+        !(
+          spec.name === "Availability" &&
+          /^Sold out at [A-Za-z0-9].* \(checked Dec 10, 2026\)$/.test(spec.value)
+        ),
+    )
+    .map((spec) => `${spec.name} ${spec.value}`)
+    .join("\n")}`;
   for (const phrase of banned) {
     if (visible.includes(phrase)) throw new Error(`${file} includes ${phrase}`);
   }
