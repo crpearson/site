@@ -112,7 +112,7 @@ const APPROVED: Record<
     price: "$169.99 (checked Dec 9, 2026)",
     buyUrl: "https://hdzero.us/products/hdzero-freestyle-v2-kit?variant=46011018215573",
     blurb:
-      "This is my go-to video system. It puts out an HDZero signal at 1W and runs at 90fps, and the resolution and image quality are good enough for me to enjoy. I wish the camera did 16:9, but it doesn't. The upgraded lens gets a bit more field of view, though not by much. It's cheap, so it's probably worth it, and I'll likely switch now that they're available. The stock antenna is fragile, so I swap it out. Even so, the kit still beats buying the VTX and Nano 90 camera separately.",
+      "This is my go-to video system. It puts out an HDZero signal at 1W and runs at 90fps, and the resolution and image quality are good enough for me to enjoy. Chris Rosser tested it and measured over 1W on the low channels. I wish the camera did 16:9, but it doesn't. The stock antenna is fragile, so I swap it out. Even so, the kit still beats buying the VTX and Nano 90 camera separately.",
   },
   "truerc-singularity-58-ufl-lite-rhcp-72mm": {
     order: 9,
