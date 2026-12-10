@@ -17,6 +17,6 @@ This is my go-to video system. It puts out an HDZero signal at 1W and runs at 90
 | VTX video modes | 720p60, 1080p30, 540p60 and 540p90 |
 | Camera modes | 720 × 540 at 90 or 60 fps; 960 × 720 at 60 fps |
 | Camera field of view | 162° diagonal, 132° horizontal, 101° vertical |
-| RF output | 25 mW and 200 mW out of the box; up to 900 mW on R1 when unlocked with a license |
+| RF output | 25 mW and 200 mW out of the box; rated up to 900 mW on R1 with a license, measured over 1W by Chris Rosser |
 | Power | 7–25 V input; 6–15 W draw |
 | VTX size and weight | 29 × 30 × 14 mm; 22.3 g; 20 × 20 mm M2 mounting |
