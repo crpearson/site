@@ -37,7 +37,9 @@ export default function GearPage() {
               </div>
             ) : null}
             <div className="md-body">
-              <p>{item.blurb}</p>
+              {item.blurb.split("\n\n").map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               <div className="table-wrap">
                 <table className="gear-specs">
                   <tbody>
