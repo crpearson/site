@@ -35,7 +35,7 @@ export type GearItem = {
 
 const INTRO = "The gear I actually use, and what I think of it.";
 
-const PRICE = /^\$\d{1,3}(?:,\d{3})*(?:\.\d{2}) \(checked Dec [67], 2026\)$/;
+const PRICE = /^\$\d{1,3}(?:,\d{3})*(?:\.\d{2}) \(checked Dec [679], 2026\)$/;
 
 const APPROVED: Record<
   string,
@@ -104,6 +104,24 @@ const APPROVED: Record<
     buyUrl: "https://radiomasterrc.com/products/tx15-max-radio-controller-elrs-m2?variant=46617624051904",
     blurb:
       "This is just about the perfect full-sized transmitter. It's dual-band ELRS, and the full-size JR module bay is handy if you fly different systems. I've used Crossfire for long range, but I'm moving to ELRS 900 MHz only. Like the V12, it doesn't do Gemini, which would be nice but isn't required. The gimbals feel different from the V12's, but it only takes a little adjustment to go back and forth, and I keep both in the rotation.",
+  },
+  "hdzero-freestyle-v2-kit": {
+    order: 8,
+    title: "HDZero Freestyle V2 kit",
+    quantity: null,
+    price: "$169.99 (checked Dec 9, 2026)",
+    buyUrl: "https://hdzero.us/products/hdzero-freestyle-v2-kit?variant=46011018215573",
+    blurb:
+      "This is my go-to video system. It puts out an HDZero signal at 1W and runs at 90fps, and the resolution and image quality are good enough for me to enjoy. I wish the camera did 16:9, but it doesn't. The upgraded lens gets a bit more field of view, though not by much. It's cheap, so it's probably worth it, and I'll likely switch now that they're available. The stock antenna is fragile, so I swap it out. Even so, the kit still beats buying the VTX and Nano 90 camera separately.",
+  },
+  "truerc-singularity-58-ufl-lite-rhcp-72mm": {
+    order: 9,
+    title: "TrueRC Singularity 5.8 GHz antenna",
+    quantity: null,
+    price: "$19.99 (checked Dec 9, 2026)",
+    buyUrl: "https://pyrodrone.com/products/truerc-singularity-5-8ghz-u-fl-lite-rhcp-72mm?variant=32993026801707",
+    blurb:
+      "These are the antennas I run on my HDZero VTX now. The one that comes in the kit has a nice form factor and works well, but it's fragile. The Singularity works just as well and holds up much better. I like that they're designed and made in Quebec, Canada, not China, and TrueRC tests every antenna for SWR, impedance and radiation pattern before it ships.",
   },
 };
 
