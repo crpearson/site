@@ -1,1 +1,1 @@
-The gear I actually use, and what I think of it.
+This is the gear I actually fly, and most of it isn't cheap. If you're shopping on a budget, there are better places to look, and I'm happy with what I've got, so I'm not hunting for cheaper stand-ins. None of the buy links below are affiliate links; I don't make a dime from them and I like it that way, so click through or search on your own, whatever works for you.
