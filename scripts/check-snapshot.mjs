@@ -82,7 +82,7 @@ function compareTime(a, b) {
 }
 
 const v4 = parseCsv(fs.readFileSync(path.join(root, "data/v2/ir_store_v4.public.csv"), "utf8"));
-if (v4.length !== 361) fail(`expected 361 ir_store_v4 rows, got ${v4.length}`);
+if (v4.length !== 373) fail(`expected 373 ir_store_v4 rows, got ${v4.length}`);
 
 const spot = v4.find((row) => row.pack_uid === "CNHL-2026-001" && row.session === "2026-10-09");
 const spotCells = spot ? [1, 2, 3, 4, 5, 6].map((index) => Number(spot[`c${index}_mOhm`]).toFixed(1)).join(",") : "";
@@ -128,8 +128,8 @@ const latestAvg = (uid) => {
   return rows[rows.length - 1];
 };
 const fleetMean = slotted.reduce((sum, pack) => sum + Number(latestAvg(pack.pack_uid).avg_mOhm), 0) / slotted.length;
-if (slotted.length !== 24 || fleetMean.toFixed(3) !== "3.146") {
-  fail(`fleet mean ${fleetMean} over ${slotted.length}, expected 3.146 mΩ over 24`);
+if (slotted.length !== 24 || fleetMean.toFixed(3) !== "3.097") {
+  fail(`fleet mean ${fleetMean} over ${slotted.length}, expected 3.097 mΩ over 24`);
 }
 const c1p4 = latestAvg("CNHL-2026-004");
 if (!c1p4 || c1p4.session !== "2026-11-01" || Number(c1p4.avg_mOhm) !== 2.833 || Number(c1p4.spread_mOhm) !== 2.1 || Number(c1p4.pack_SR_mOhm) !== 17 || Number(c1p4.floor_mV) !== 3708 || Number(c1p4.low_cell_gap_mV) !== 22) {
@@ -160,9 +160,9 @@ const expectedMeans = [
   // C1 is exactly 3.0125 mΩ; float order flips toFixed(3), so it is pinned to four places.
   ["C1", "2026-11-01", "3.0125"],
   ["C2", "2026-11-01", "3.119"],
-  // 2026-12-13: C3 and C4 charged, one pack per run. C4 is exactly 3.1055 mOhm; float order flips toFixed(3), so it is pinned to four places.
-  ["C3", "2026-12-13", "3.347"],
-  ["C4", "2026-12-13", "3.1055"],
+  // 2026-12-23: C3 and C4 charged, one pack per run.
+  ["C3", "2026-12-23", "2.993"],
+  ["C4", "2026-12-23", "3.261"],
 ];
 for (const [series, session, mean] of expectedMeans) {
   const got = seriesMean(series);
@@ -174,7 +174,7 @@ const latestPtDate = latestCalendarDate([
   ...calls.map((row) => row.date),
   ...calls.map((row) => (row.source.match(/session=([^;]+)/)?.[1] ?? "").trim().split(/\s+/)[0] ?? ""),
 ]);
-if (latestPtDate !== "2026-12-13") fail(`latest PT session or call date is ${latestPtDate}, expected 2026-12-13`);
+if (latestPtDate !== "2026-12-23") fail(`latest PT session or call date is ${latestPtDate}, expected 2026-12-23`);
 
 const expectedBoards = [
   { series: "C1", labels: ["C1-P1", "C1-P2", "C1-P3", "C1-P4", "C1-P5", "C1-P6"] },
@@ -185,7 +185,7 @@ const expectedBoards = [
 const board = buildNextBoard();
 const rendered = board.series.map((item) => item.labels.join("+")).join(" | ");
 const expected = expectedBoards.map((item) => item.labels.join("+")).join(" | ");
-if (rendered !== expected || board.as_of !== "2026-12-13") fail(`next parallel ${board.as_of} ${rendered}, expected 2026-12-13 ${expected}`);
+if (rendered !== expected || board.as_of !== "2026-12-23") fail(`next parallel ${board.as_of} ${rendered}, expected 2026-12-23 ${expected}`);
 
 for (const [label, series, test] of [["C1-P4", "C1", "RT-004-1"], ["C2-P2", "C2", "RT-008-1"]]) {
   const call = calls.filter((row) => row.label_at_time === label).at(-1);
@@ -222,7 +222,7 @@ if (methodologySha !== "41c9882c1d29535c60b0f752209c96109148718486c70620f2aaf8e2
 
 const chargeFile = fs.readFileSync(path.join(root, "data/v2/next_charge.json"));
 const chargeSha = createHash("sha256").update(chargeFile).digest("hex");
-if (chargeSha !== "76a096b0d6e956d68af46fb144ebdb646cf90e3e781fc8ec0460d71d92715c60") {
+if (chargeSha !== "f598a31cb49cbf1b8aea2a4e7c0cbf9b05f515cb110b43da777b7c9cc5178112") {
   fail(`next_charge.json sha256 is ${chargeSha}`);
 }
 const doc = loadNextChargeV4(root);
@@ -255,10 +255,10 @@ const labels = (list) => list.map((item) => item.label).join("+");
 if (labels(doc.watch) !== "C1-P1") fail(`watch is ${labels(doc.watch)}`);
 // 2026-10-23: C3-P1 reached storage (3.86 V per cell), so its top-up advisory is cleared.
 if (labels(doc.check_before_connecting) !== "") fail(`check_before_connecting is ${labels(doc.check_before_connecting)}`);
-if (labels(doc.performance_notes) !== "C1-P5+C2-P1+C2-P2+C3-P2+C3-P5+C3-P6+C4-P2") fail(`performance_notes is ${labels(doc.performance_notes)}`);
+if (labels(doc.performance_notes) !== "C1-P5+C2-P1+C2-P2+C3-P2+C3-P5+C3-P6+C4-P2+C4-P4") fail(`performance_notes is ${labels(doc.performance_notes)}`);
 if (doc.self_discharge_checks.open.map((item) => item.test_id).sort().join("+") !== "") fail("open self-discharge checks changed (RT-004-1 and RT-008-1 passed 2026-10-18)");
 const boards = doc.parallel_boards.map((item) => `${item.series}:${item.packs.length}:${item.outlook_rule_b.value_v}:${item.outlook_rule_b.call}:${item.outlook_rule_b.cell_check.labels.join("+")}`).join(" ");
-if (boards !== "C1:6:0.008:GO: C2:6:0.004:GO: C3:6:0.008:GO: C4:6:0.006:GO:") fail(`boards are ${boards}`);
+if (boards !== "C1:6:0.008:GO: C2:6:0.004:GO: C3:6:0.012:GO: C4:6:0.017:GO:") fail(`boards are ${boards}`);
 if (doc.parallel_boards[2].outlook_rule_b.check_first.map((item) => item.label).join("+") !== "") fail("C3 check-first changed");
 
 const view = loadNextCharge(root);
