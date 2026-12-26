@@ -224,7 +224,7 @@ function serialForSlot(label: string, session: string): string | null {
   }
   if (claimed.size === 1) return [...claimed][0];
   if (claimed.size > 1) return null;
-  return packs.find((pack) => pack.label === label)?.uid ?? null;
+  return currentPackForLabel(label)?.uid ?? null;
 }
 
 /** Manifest storage modes. `single-series` counts if it appears; this file uses individual and parallel. */
@@ -505,6 +505,10 @@ function readChargeLists(): { seriesOrder: string[]; slotLabels: string[] } {
 const chargeLists = readChargeLists();
 const SERIES_ORDER = chargeLists.seriesOrder;
 const HOME_SLOT_LABELS = chargeLists.slotLabels;
+
+function currentPackForLabel(label: string) {
+  return packs.find((pack) => pack.label === label && !pack.retired) ?? packs.find((pack) => pack.label === label);
+}
 
 function assertStore() {
   const hiddenLabel = (text: string) => /\bD-\d\b|\bD[ -]pool\b|\bseries D\b/i.test(text);
@@ -874,7 +878,7 @@ export function seriesBlocks(): SeriesBlock[] {
     const members = packs.filter((pack) => pack.series === series);
     const individual = members.length > 0 && members.every((pack) => pack.chargeMode === "individual");
     const slots = slotsForSeries(series).map((label) => {
-      const pack = packs.find((item) => item.label === label);
+      const pack = currentPackForLabel(label);
       const row = pack ? rows.find((item) => item.uid === pack.uid) : undefined;
       const meta = pack ? lineMeta(pack.uid) : null;
       return {
@@ -1189,7 +1193,7 @@ export function occupancy(label: string): Occupancy[] {
       if (event.to === label && current !== label) since = event.date;
       if (event.to) current = event.to;
     }
-    if (current === label && since) ranges.push({ uid: pack.uid, start: since, end: null });
+    if (current === label && since) ranges.push({ uid: pack.uid, start: since, end: pack.retired || null });
   }
   return ranges.sort((a, b) => compareTime(a.start, b.start));
 }
@@ -1401,7 +1405,7 @@ export type SlotView = {
 
 export function getSlot(label: string): SlotView | null {
   if (!slotLabels().includes(label)) return null;
-  const current = packs.find((pack) => pack.label === label) ?? null;
+  const current = currentPackForLabel(label) ?? null;
   const past = occupancy(label).filter((range) => range.end || range.uid !== current?.uid);
   const move = events.find((event) => event.to === label && event.event === "move");
   return {
@@ -1757,7 +1761,7 @@ function assertUnpublishedNight(model: FleetModel, index: number) {
 }
 
 function assertStatusChips() {
-  const rows = statusRows();
+  const rows = statusRows().filter((row) => !packByUid(row.uid)?.retired);
   if (rows.length !== 24) throw new Error(`Expected 24 packs for status chips, got ${rows.length}`);
   const seen = new Map<string, StatusChipName>();
   for (const row of rows) {
@@ -2200,8 +2204,8 @@ assertDerived();
  * sets CHECK_SNAPSHOT and loads this module. The site build does not.
  */
 function assertSnapshot() {
-  if (measurements.length !== 373 || v4Rows.length !== 373) {
-    throw new Error(`Expected 373 measurements, got ${measurements.length}`);
+  if (measurements.length !== 385 || v4Rows.length !== 385) {
+    throw new Error(`Expected 385 measurements, got ${measurements.length}`);
   }
   const sample = measurements.find((row) => row.uid === "CNHL-2026-001" && row.session === "2026-10-09");
   if (!sample || sample.cells.map((cell) => cell.toFixed(1)).join(",") !== "3.2,2.9,2.5,2.2,3.0,2.8") {
@@ -2361,7 +2365,7 @@ function assertSnapshot() {
     throw new Error("the charge run is still in the latest readings");
   }
   const d1Pass = restTests.filter((test) => test.id === "RT-001-1" && test.result === "PASS" && test.readDate === "2026-10-17" && test.readingDate === "2026-10-09");
-  if (restTests.some((test) => test.uid === "CNHL-2026-003") || restTests.length !== 3 || d1Pass.length !== 1) {
+  if (restTests.some((test) => test.uid === "CNHL-2026-003") || restTests.length !== 4 || d1Pass.length !== 1) {
     throw new Error("Rest tests should be the three tests (day 0 2026-10-09) with RT-001-1 read PASS on 2026-10-17, and no C1-P3 test");
   }
   const freshCharge = measurements.filter((row) => row.session === "2026-10-14-charge");
@@ -2380,14 +2384,21 @@ function assertSnapshot() {
     throw new Error("2026-10-16 storage night is missing");
   }
   for (const label of freshLabels) {
-    const pack = packs.find((item) => item.label === label);
+    const pack = currentPackForLabel(label);
     // 2026-10-24: only the DX8-1 packs have a log that night; charge_count counts logged storage nights.
     const logged1024 = ["C3-P1", "C3-P2", "C3-P3", "C3-P4", "C4-P5", "C4-P6"].includes(label);
     // 2026-10-31: ten packs have a log; C4-P2's log holds only a first reading (not counted) and C4-P4 has no log.
     const logged1031 = label !== "C4-P2" && label !== "C4-P4";
-    // 2026-11-01, 2026-11-14, 2026-11-28, 2026-12-05, 2026-12-06, 2026-12-13 and 2026-12-23: all twelve C3 and C4 packs have a full log (+1 each night); 2026-12-23 is every pack's latest storage night.
-    const count = (label === "C3-P2" ? 4 : 5) + (logged1024 ? 1 : 0) + (logged1031 ? 1 : 0) + 7;
-    const latest = "2026-12-23";
+    // 2026-11-01, 2026-11-14, 2026-11-28, 2026-12-05, 2026-12-06, 2026-12-13, 2026-12-23 and 2026-12-25: all twelve C3 and C4 packs have a full log (+1 each night); 2026-12-25 is every pack's latest storage night.
+    // 2026-12-25: C4-P4 is the replacement CNHL-2026-025 (charge count 1, purchase date not yet recorded); CNHL-2026-022 is retired.
+    if (label === "C4-P4") {
+      if (!pack || pack.uid !== "CNHL-2026-025" || pack.chargeCount !== 1 || pack.chargeMode !== "parallel" || latestOperational(pack.uid)?.session !== "2026-12-25") {
+        throw new Error(`C4-P4 should be the replacement CNHL-2026-025, charge count 1, latest storage night 2026-12-25`);
+      }
+      continue;
+    }
+    const count = (label === "C3-P2" ? 4 : 5) + (logged1024 ? 1 : 0) + (logged1031 ? 1 : 0) + 8;
+    const latest = "2026-12-25";
     if (!pack || pack.chargeCount !== count || pack.chargeMode !== "parallel" || pack.purchaseDate !== "2026-10-13") {
       throw new Error(`${label} should be charge count ${count}, parallel, purchased 2026-10-13`);
     }
@@ -2426,7 +2437,8 @@ function assertSnapshot() {
     "CNHL-2026-019": "PARALLEL GO: on the C4 board | SERVICE In service",
     "CNHL-2026-020": "PARALLEL GO: on the C4 board | SERVICE In service",
     "CNHL-2026-021": "PARALLEL GO: on the C4 board | SERVICE In service",
-    "CNHL-2026-022": "PARALLEL GO: on the C4 board | SERVICE In service",
+    "CNHL-2026-022": "PARALLEL PULL: out of rotation | SERVICE Retired",
+    "CNHL-2026-025": "PARALLEL GO: on the C4 board | SERVICE In service",
     "CNHL-2026-023": "PARALLEL GO: on the C4 board | SERVICE In service",
     "CNHL-2026-024": "PARALLEL GO: on the C4 board | SERVICE In service",
   };
@@ -2444,8 +2456,8 @@ function assertSnapshot() {
   if (movedEvent("CNHL-2026-001")) throw new Error("CNHL-2026-001 should have no move on the site");
 
   const stats = headline();
-  if (stats.mean.toFixed(3) !== "3.097" || stats.counted !== 24) {
-    throw new Error(`Fleet mean is ${stats.mean} over ${stats.counted}, expected 3.097 mΩ over 24 slotted packs`);
+  if (stats.mean.toFixed(3) !== "2.968" || stats.counted !== 24) {
+    throw new Error(`Fleet mean is ${stats.mean} over ${stats.counted}, expected 2.968 mΩ over 24 slotted packs`);
   }
   const rows = statusRows();
   const c1p4 = rows.find((row) => row.label === "C1-P4");
@@ -2468,9 +2480,9 @@ function assertSnapshot() {
   // C1 2026-11-01 mean is exactly 3.0125 mΩ; float order makes toFixed(3) flip between 3.012 and 3.013, so pin four places.
   if (lastOf("C1")?.toFixed(4) !== "3.0125") throw new Error(`C1 series mean last is ${lastOf("C1")}`);
   if (lastOf("C2")?.toFixed(3) !== "3.119") throw new Error(`C2 series mean last is ${lastOf("C2")}`);
-  // 2026-12-23: C3 2.993 mΩ, C4 3.261 mΩ.
-  if (lastOf("C3")?.toFixed(3) !== "2.993") throw new Error(`C3 series mean last is ${lastOf("C3")}`);
-  if (lastOf("C4")?.toFixed(3) !== "3.261") throw new Error(`C4 series mean last is ${lastOf("C4")}`);
+  // 2026-12-25: C3 2.771 mΩ, C4 2.969 mΩ.
+  if (lastOf("C3")?.toFixed(3) !== "2.771") throw new Error(`C3 series mean last is ${lastOf("C3")}`);
+  if (lastOf("C4")?.toFixed(3) !== "2.969") throw new Error(`C4 series mean last is ${lastOf("C4")}`);
   const at = (id: string) => model.categories.findIndex((category) => category.id === id);
   const c1Fleet = model.fleets.find((fleet) => fleet.id === "C1");
   const c2Fleet = model.fleets.find((fleet) => fleet.id === "C2");
@@ -2509,11 +2521,11 @@ function assertSnapshot() {
   const rendered = board.series.map((item) => `${item.series}:${item.labels.join("+")}`).join(" | ");
   if (
     rendered !== "C1:C1-P1+C1-P2+C1-P3+C1-P4+C1-P5+C1-P6 | C2:C2-P1+C2-P2+C2-P3+C2-P4+C2-P5+C2-P6 | C3:C3-P1+C3-P2+C3-P3+C3-P4+C3-P5+C3-P6 | C4:C4-P1+C4-P2+C4-P3+C4-P4+C4-P5+C4-P6" ||
-    board.as_of !== "2026-12-23"
+    board.as_of !== "2026-12-25"
   ) {
     throw new Error(`Next parallel rendered as ${board.as_of} ${rendered}`);
   }
-  for (const row of rows) {
+  for (const row of rows.filter((row) => !packByUid(row.uid)?.retired)) {
     if (statusChip(row.status, row.chargeMode) !== "GO") throw new Error(`${row.label} chip is not GO`);
   }
   const c2p6 = rows.find((row) => row.label === "C2-P6");
@@ -2532,8 +2544,8 @@ function assertSnapshot() {
   if (!c4p2 || c4p2.status !== "PARALLEL GO: on the C4 board | SERVICE In service" || !c4p2.reason.includes("low Cell 6 on 2026-10-14 and 2026-10-16 is a performance note")) {
     throw new Error(`C4-P2 call is ${c4p2?.session} ${c4p2?.status}`);
   }
-  const c4p4 = rows.find((item) => item.label === "C4-P4");
-  if (!c4p4 || c4p4.status !== "PARALLEL GO: on the C4 board | SERVICE In service" || !c4p4.reason.startsWith("No change: stays on the C4 board.") || c4p4.session !== "2026-10-16") {
+  const c4p4 = rows.find((item) => item.uid === "CNHL-2026-025");
+  if (!c4p4 || c4p4.label !== "C4-P4" || c4p4.status !== "PARALLEL GO: on the C4 board | SERVICE In service" || !c4p4.reason.startsWith("Replacement for the retired C4-P4.") || c4p4.session !== "2026-12-25") {
     throw new Error(`C4-P4 call is ${c4p4?.session} ${c4p4?.status}`);
   }
   for (const label of ["C3-P5", "C3-P6"]) {
@@ -2549,7 +2561,7 @@ function assertSnapshot() {
   }
   const c3p2 = getPack("CNHL-2026-014");
   for (const line of [...(c3p2?.cellSeries ?? []), ...(c3p2?.spreadSeries ?? []), ...(c3p2?.floorSeries ?? [])]) {
-    if (readingIndices(line).length !== 12) throw new Error(`C3-P2 ${line.label} should have twelve readings (2026-10-14, 2026-10-16, 2026-10-23, 2026-10-24, 2026-10-31, 2026-11-01, 2026-11-14, 2026-11-28, 2026-12-05, 2026-12-06, 2026-12-13, 2026-12-23)`);
+    if (readingIndices(line).length !== 13) throw new Error(`C3-P2 ${line.label} should have thirteen readings (2026-10-14, 2026-10-16, 2026-10-23, 2026-10-24, 2026-10-31, 2026-11-01, 2026-11-14, 2026-11-28, 2026-12-05, 2026-12-06, 2026-12-13, 2026-12-23, 2026-12-25)`);
   }
   const c1p1Slot = getSlot("C1-P1");
   if (!c1p1Slot || c1p1Slot.past.length !== 0) throw new Error(`C1-P1 should have no past occupant, has ${c1p1Slot?.past.length}`);
