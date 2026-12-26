@@ -49,6 +49,7 @@ function historyVerb(event: string) {
   if (event === "rest_test_start") return "Rest test started";
   if (event === "rest_pool_enter") return "Entered Rest pool";
   if (event === "rest_pool_exit") return "Left Rest pool";
+  if (event === "retire") return "Retired";
   return event;
 }
 
@@ -131,7 +132,7 @@ export default async function PackPage({ params }: PageProps<"/batteries/pack/[i
             {pack.label}
             <span className="pack-serial"> · {pack.uid}</span>
           </h1>
-          <StatusChip status={pack.call.status} chargeMode={pack.chargeMode} />
+          {pack.badge?.startsWith("Retired") ? null : <StatusChip status={pack.call.status} chargeMode={pack.chargeMode} />}
           {pack.badge ? <span className="badge">{pack.badge}</span> : null}
         </div>
         <p className="call-full">{callChipText(pack.call.status)}</p>

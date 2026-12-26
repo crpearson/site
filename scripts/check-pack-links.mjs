@@ -116,7 +116,7 @@ for (const [label, rows] of byLabel) {
 }
 
 const currentOwner = new Map();
-for (const pack of packs) {
+for (const pack of packs.filter((pack) => !pack.retired.trim())) {
   const rows = registry.filter((row) => row.pack_uid === pack.pack_uid);
   const latest = rows.reduce((best, row) => (!best || compareTime(row.date, best.date) > 0 ? row : best), null);
   const label = latest ? latest.display_label : pack.label;
