@@ -225,7 +225,7 @@ export default function BatteriesPage() {
               <h3 className="panel-title mt-1">{board.labels.join(" + ")}</h3>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {board.labels.map((label) => {
-                  const row = rows.find((item) => item.label === label);
+                  const row = rows.find((item) => item.label === label && !item.excluded) ?? rows.find((item) => item.label === label);
                   const condition = row ? conditionalJoinNote(row.status) : null;
                   return (
                     <Link key={label} href={row ? packPath(row.uid) : slotPath(label)} className="chip-btn">
