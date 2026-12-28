@@ -114,6 +114,7 @@ const types = {
   ".zip": "application/zip",
   ".ico": "image/x-icon",
   ".json": "application/json",
+  ".mp4": "video/mp4",
 };
 
 const server = createServer((req, res) => {

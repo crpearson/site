@@ -1,6 +1,22 @@
 import { escapeHtml, figureHtml, parseProse, type ProseFigure } from "@/lib/prose";
 
 export const EDGE_TX_THEME_SLUG = "edgetx-color-screen-theme";
+export const APEX_EVO_FRAME_SLUG = "apex-evo-5-frame-assembly";
+
+export const APEX_EVO_FRAME_COPY = {
+  title: 'Apex Evo 5" frame assembly',
+  summary: 'A video showing how the ImpulseRC Apex Evo 5" frame goes together.',
+  intro: 'Here\'s the full assembly of the ImpulseRC Apex Evo 5" frame.',
+  note: "I've reproduced this frame so I can cut it out on my own machinery. ImpulseRC, if you care about what I'm doing, contact me.",
+  music: 'Music: "Meditating Beat" by Kevin MacLeod, CC0.',
+} as const;
+
+export const APEX_EVO_FRAME_VIDEO = {
+  src: `/howtos/${APEX_EVO_FRAME_SLUG}/apex-evo-5-full-frame-assembly.mp4`,
+  poster: `/howtos/${APEX_EVO_FRAME_SLUG}/poster.jpg`,
+  width: 1920,
+  height: 1080,
+} as const;
 
 export type HowtoSection = {
   id: string;
@@ -131,5 +147,24 @@ export function parseHowto(markdown: string): HowtoDoc {
     }
   }
 
+  return doc;
+}
+
+export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
+  const doc = parseProse(markdown, { errorLabel: "Apex Evo HOWTO" });
+  if (doc.title !== APEX_EVO_FRAME_COPY.title) {
+    throw new Error("Apex Evo HOWTO title does not match the approved copy");
+  }
+  if (doc.sections.length) {
+    throw new Error("Apex Evo HOWTO should stay a single video page");
+  }
+  for (const text of [APEX_EVO_FRAME_COPY.intro, APEX_EVO_FRAME_COPY.note, APEX_EVO_FRAME_COPY.music]) {
+    if (!markdown.includes(text)) {
+      throw new Error(`Apex Evo HOWTO is missing approved copy: ${text}`);
+    }
+  }
+  if (/sologood|grabcad\.com|clifford pearson|cliff\.pearson/i.test(markdown)) {
+    throw new Error("Apex Evo HOWTO must stay on the public name and approved sources");
+  }
   return doc;
 }

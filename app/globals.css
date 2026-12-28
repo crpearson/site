@@ -2687,6 +2687,44 @@ svg {
   margin-top: var(--space-4);
 }
 
+.howto-lead,
+.howto-note p {
+  max-width: var(--prose-max);
+  color: var(--muted);
+  font-size: var(--text-lead);
+  line-height: var(--leading-body);
+}
+
+.howto-lead {
+  margin: var(--space-5) 0 0;
+}
+
+.howto-video {
+  margin-top: var(--space-5);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.howto-video video {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.howto-note {
+  margin-top: var(--space-5);
+  min-width: 0;
+}
+
+.howto-note p + p {
+  margin-top: var(--space-4);
+}
+
 .howto-sections {
   display: grid;
   gap: var(--space-5);

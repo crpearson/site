@@ -134,7 +134,8 @@ That runs `python3 -m unittest tests/test_ingest.py` and `node scripts/sane-rang
 - `/batteries/methodology/` how packs are charged, logged, and judged
 - `/batteries/terms-and-rules/` glossary, rules, and gaps
 - `/about/` about page
-- `/howtos/` guide index, including the EdgeTX color-screen theme
+- `/howtos/` guide index, including the EdgeTX color-screen theme and the Apex Evo 5" frame assembly video
+- `/howtos/apex-evo-5-frame-assembly/` Apex Evo 5" frame assembly video
 - `/downloads/lost_penny.zip` Lost Penny EdgeTX theme
 - `/builds/` drone build index. Flying builds are cards. Dead ends are listed under Dead ends.
 - `/builds/apex-evo-5-fettec/` historical SoloGood dead end, not a flying build

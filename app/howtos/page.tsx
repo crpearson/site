@@ -3,7 +3,12 @@ import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { marked } from "marked";
-import { EDGE_TX_THEME_SLUG, parseHowto } from "@/lib/howto";
+import {
+  APEX_EVO_FRAME_COPY,
+  APEX_EVO_FRAME_SLUG,
+  EDGE_TX_THEME_SLUG,
+  parseHowto,
+} from "@/lib/howto";
 
 export const metadata: Metadata = {
   title: "HOWTOs",
@@ -36,6 +41,14 @@ export default function HowtosPage() {
               the mistakes I made.
             </p>
             <span className="go">Read the guide →</span>
+          </Link>
+        </li>
+        <li>
+          <Link className="card howto-index-card" href={`/howtos/${APEX_EVO_FRAME_SLUG}/`}>
+            <span className="tag">Video</span>
+            <h2>{APEX_EVO_FRAME_COPY.title}</h2>
+            <p>{APEX_EVO_FRAME_COPY.summary}</p>
+            <span className="go">Watch the video →</span>
           </Link>
         </li>
       </ul>
