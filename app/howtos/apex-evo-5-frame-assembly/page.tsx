@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Panel } from "@/components/Panel";
 import {
   APEX_EVO_FRAME_COPY,
   APEX_EVO_FRAME_SLUG,
@@ -49,6 +50,13 @@ export default function ApexEvoFrameHowtoPage() {
       <div className="howto-note">
         <p>{APEX_EVO_FRAME_COPY.note}</p>
         <p>{APEX_EVO_FRAME_COPY.music}</p>
+      </div>
+      <div className="howto-sections howto-bom">
+        {doc.sections.map((section) => (
+          <Panel key={section.id} title={section.title} titleId={section.id} accent="copper">
+            <div className="md-body" dangerouslySetInnerHTML={{ __html: section.html }} />
+          </Panel>
+        ))}
       </div>
     </div>
   );

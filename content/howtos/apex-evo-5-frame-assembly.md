@@ -5,3 +5,26 @@ Here's the full assembly of the ImpulseRC Apex Evo 5" frame.
 I've reproduced this frame so I can cut it out on my own machinery. ImpulseRC, if you care about what I'm doing, contact me.
 
 Music: "Meditating Beat" by Kevin MacLeod, CC0.
+
+## Bill of materials
+
+This is the hardware in the assembled frame: 16 part types, 66 components.
+
+| Part | Qty | Material |
+| --- | ---: | --- |
+| Top plate, 2 mm | 1 | Carbon fiber |
+| Upper main plate, 2.5 mm | 1 | Carbon fiber |
+| Lower main plate, 3 mm | 1 | Carbon fiber |
+| Arm, 5.5 mm | 4 | Carbon fiber |
+| Arms keystone, 5 mm | 1 | Carbon fiber |
+| Camera plate | 2 | Anodized 7075-T6 aluminum |
+| M3 × 20 mm standoff | 4 | Anodized 7075-T6 aluminum |
+| M3 × 28 mm standoff | 2 | Anodized 7075-T6 aluminum |
+| Load-spreading cone washer | 8 | Anodized 7075-T6 aluminum |
+| M3 press-fit nut | 8 | 18-8 stainless steel |
+| M3 nylon-insert lock nut | 4 | 18-8 stainless steel with nylon insert |
+| M3 custom shoulder bolt | 4 | Steel |
+| M3 × 8 mm socket cap screw | 4 | 18-8 stainless steel |
+| M3 × 10 mm countersunk screw | 4 | 18-8 stainless steel |
+| M3 × 8 mm button-head screw | 12 | 18-8 stainless steel |
+| M3 × 6 mm button-head screw | 6 | 18-8 stainless steel |

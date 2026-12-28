@@ -2725,9 +2725,24 @@ svg {
   margin-top: var(--space-4);
 }
 
+.howto-note + .howto-sections {
+  margin-top: var(--space-5);
+}
+
 .howto-sections {
   display: grid;
   gap: var(--space-5);
+}
+
+.howto-bom .md-body td:nth-child(2),
+.howto-bom .md-body th:nth-child(2) {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.howto-bom .md-body td:nth-child(1) {
+  min-width: 9.5rem;
 }
 
 .howto .md-body {
