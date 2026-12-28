@@ -155,15 +155,51 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
   if (doc.title !== APEX_EVO_FRAME_COPY.title) {
     throw new Error("Apex Evo HOWTO title does not match the approved copy");
   }
-  if (doc.sections.length) {
-    throw new Error("Apex Evo HOWTO should stay a single video page");
+  if (doc.sections.length !== 1 || doc.sections[0]?.title !== "Bill of materials") {
+    throw new Error("Apex Evo HOWTO must keep the video copy and add a Bill of materials section");
   }
   for (const text of [APEX_EVO_FRAME_COPY.intro, APEX_EVO_FRAME_COPY.note, APEX_EVO_FRAME_COPY.music]) {
     if (!markdown.includes(text)) {
       throw new Error(`Apex Evo HOWTO is missing approved copy: ${text}`);
     }
   }
-  if (/sologood|grabcad\.com|cliff|pearson/i.test(markdown)) {
+  const bom = doc.sections[0]?.html ?? "";
+  const required = [
+    "16 part types, 66 components",
+    "Top plate, 2 mm",
+    "Upper main plate",
+    "Lower main plate",
+    "Arm, 5.5 mm",
+    "Arms keystone, 5 mm",
+    "Camera plate",
+    "M3 × 20 mm standoff",
+    "M3 × 28 mm standoff",
+    "Load-spreading cone washer",
+    "M3 press-fit nut",
+    "M3 nylon-insert lock nut",
+    "M3 custom shoulder bolt",
+    "M3 × 8 mm socket cap screw",
+    "M3 × 10 mm countersunk screw",
+    "M3 × 8 mm button-head screw",
+    "M3 × 6 mm button-head screw",
+    "3 mm",
+    "2.5 mm",
+    "2.0 mm",
+    "does not pick a thickness",
+    "does not pick a material",
+    "Aluminum 7075",
+    "18-8 stainless steel",
+  ];
+  for (const text of required) {
+    if (!bom.includes(text) && !markdown.includes(text)) {
+      throw new Error(`Apex Evo HOWTO BOM is missing: ${text}`);
+    }
+  }
+  const qtyCells = [...bom.matchAll(/<td[^>]*>\s*(\d+)\s*<\/td>/g)].map((match) => Number(match[1]));
+  if (qtyCells.length !== 16 || qtyCells.reduce((sum, qty) => sum + qty, 0) !== 66) {
+    throw new Error("Apex Evo HOWTO BOM quantities must list 16 part types totaling 66");
+  }
+  if (/sologood|grabcad\.com|cliff|pearson|apex-evo|crpearson/i.test(markdown)) {
     throw new Error("Apex Evo HOWTO must stay on the public name and approved sources");
   }
   return doc;
