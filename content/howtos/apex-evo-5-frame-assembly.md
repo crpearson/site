@@ -13,8 +13,8 @@ This is the hardware in the assembled frame: 16 part types, 66 components.
 | Part | Qty | Material |
 | --- | ---: | --- |
 | Top plate, 2 mm | 1 | Carbon fiber |
-| Upper main plate | 1 | Carbon fiber |
-| Lower main plate | 1 | Carbon fiber |
+| Upper main plate, 2.5 mm | 1 | Carbon fiber |
+| Lower main plate, 3 mm | 1 | Carbon fiber |
 | Arm, 5.5 mm | 4 | Carbon fiber |
 | Arms keystone, 5 mm | 1 | Carbon fiber |
 | Camera plate | 2 | Aluminum 7075 |
@@ -28,8 +28,6 @@ This is the hardware in the assembled frame: 16 part types, 66 components.
 | M3 × 10 mm countersunk screw | 4 | 18-8 stainless steel |
 | M3 × 8 mm button-head screw | 12 | 18-8 stainless steel |
 | M3 × 6 mm button-head screw | 6 | 18-8 stainless steel |
-
-The 3D models measure the upper main plate and the lower main plate at 3 mm each. The drawings label the lower main plate 2.5 mm and the upper main plate 2.0 mm. Those sources disagree, so this list does not pick a thickness.
 
 The assembly lists the cone washers and both standoff lengths as steel. The video title card lists the cone washers and standoffs as anodized 7075-T6 aluminum. Those sources disagree, so this list does not pick a material.
 

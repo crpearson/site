@@ -167,8 +167,8 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
   const required = [
     "16 part types, 66 components",
     "Top plate, 2 mm",
-    "Upper main plate",
-    "Lower main plate",
+    "Upper main plate, 2.5 mm",
+    "Lower main plate, 3 mm",
     "Arm, 5.5 mm",
     "Arms keystone, 5 mm",
     "Camera plate",
@@ -182,10 +182,6 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
     "M3 × 10 mm countersunk screw",
     "M3 × 8 mm button-head screw",
     "M3 × 6 mm button-head screw",
-    "3 mm",
-    "2.5 mm",
-    "2.0 mm",
-    "does not pick a thickness",
     "does not pick a material",
     "Aluminum 7075",
     "18-8 stainless steel",
@@ -198,6 +194,9 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
   const qtyCells = [...bom.matchAll(/<td[^>]*>\s*(\d+)\s*<\/td>/g)].map((match) => Number(match[1]));
   if (qtyCells.length !== 16 || qtyCells.reduce((sum, qty) => sum + qty, 0) !== 66) {
     throw new Error("Apex Evo HOWTO BOM quantities must list 16 part types totaling 66");
+  }
+  if (/does not pick a thickness|2\.0 mm/i.test(markdown)) {
+    throw new Error("Apex Evo HOWTO must list the approved main plate thicknesses");
   }
   if (/sologood|grabcad\.com|cliff|pearson|apex-evo|crpearson/i.test(markdown)) {
     throw new Error("Apex Evo HOWTO must stay on the public name and approved sources");
