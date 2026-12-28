@@ -163,7 +163,7 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
       throw new Error(`Apex Evo HOWTO is missing approved copy: ${text}`);
     }
   }
-  if (/sologood|grabcad\.com|clifford pearson|cliff\.pearson/i.test(markdown)) {
+  if (/sologood|grabcad\.com|cliff|pearson/i.test(markdown)) {
     throw new Error("Apex Evo HOWTO must stay on the public name and approved sources");
   }
   return doc;
