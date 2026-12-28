@@ -182,8 +182,7 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
     "M3 × 10 mm countersunk screw",
     "M3 × 8 mm button-head screw",
     "M3 × 6 mm button-head screw",
-    "does not pick a material",
-    "Aluminum 7075",
+    "Anodized 7075-T6 aluminum",
     "18-8 stainless steel",
   ];
   for (const text of required) {
@@ -197,6 +196,9 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
   }
   if (/does not pick a thickness|2\.0 mm/i.test(markdown)) {
     throw new Error("Apex Evo HOWTO must list the approved main plate thicknesses");
+  }
+  if (/Sources disagree|does not pick a material/i.test(markdown)) {
+    throw new Error("Apex Evo HOWTO must list the approved camera, standoff, and cone-washer materials");
   }
   if (/sologood|grabcad\.com|cliff|pearson|apex-evo|crpearson/i.test(markdown)) {
     throw new Error("Apex Evo HOWTO must stay on the public name and approved sources");

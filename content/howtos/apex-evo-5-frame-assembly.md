@@ -17,10 +17,10 @@ This is the hardware in the assembled frame: 16 part types, 66 components.
 | Lower main plate, 3 mm | 1 | Carbon fiber |
 | Arm, 5.5 mm | 4 | Carbon fiber |
 | Arms keystone, 5 mm | 1 | Carbon fiber |
-| Camera plate | 2 | Aluminum 7075 |
-| M3 × 20 mm standoff | 4 | Sources disagree |
-| M3 × 28 mm standoff | 2 | Sources disagree |
-| Load-spreading cone washer | 8 | Sources disagree |
+| Camera plate | 2 | Anodized 7075-T6 aluminum |
+| M3 × 20 mm standoff | 4 | Anodized 7075-T6 aluminum |
+| M3 × 28 mm standoff | 2 | Anodized 7075-T6 aluminum |
+| Load-spreading cone washer | 8 | Anodized 7075-T6 aluminum |
 | M3 press-fit nut | 8 | 18-8 stainless steel |
 | M3 nylon-insert lock nut | 4 | 18-8 stainless steel with nylon insert |
 | M3 custom shoulder bolt | 4 | Steel |
@@ -28,7 +28,3 @@ This is the hardware in the assembled frame: 16 part types, 66 components.
 | M3 × 10 mm countersunk screw | 4 | 18-8 stainless steel |
 | M3 × 8 mm button-head screw | 12 | 18-8 stainless steel |
 | M3 × 6 mm button-head screw | 6 | 18-8 stainless steel |
-
-The assembly lists the cone washers and both standoff lengths as steel. The video title card lists the cone washers and standoffs as anodized 7075-T6 aluminum. Those sources disagree, so this list does not pick a material.
-
-The video title card also lists the camera plates as anodized 7075-T6 aluminum. The assembly material is Aluminum 7075.
