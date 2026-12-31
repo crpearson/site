@@ -171,24 +171,28 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
     "Lower main plate, 3 mm",
     "Arm, 5.5 mm",
     "Arms keystone, 5 mm",
-    "Camera plate",
+    "Camera plate, 5 mm",
     "M3 × 20 mm standoff",
     "M3 × 28 mm standoff",
     "Load-spreading cone washer",
     "M3 press-fit nut",
-    "M3 nylon-insert lock nut",
+    "M3 flat hex nut",
     "M3 custom shoulder bolt",
     "M3 × 8 mm socket cap screw",
-    "M3 × 10 mm countersunk screw",
+    "M3 × 12 mm countersunk stack screw",
     "M3 × 8 mm button-head screw",
     "M3 × 6 mm button-head screw",
     "Anodized 7075-T6 aluminum",
     "18-8 stainless steel",
+    "304 stainless steel",
   ];
   for (const text of required) {
     if (!bom.includes(text) && !markdown.includes(text)) {
       throw new Error(`Apex Evo HOWTO BOM is missing: ${text}`);
     }
+  }
+  if (/nylon-insert lock nut|M3 × 10 mm countersunk screw/i.test(markdown)) {
+    throw new Error("Apex Evo HOWTO BOM must list the flat hex nut and 12 mm countersunk stack screw");
   }
   const qtyCells = [...bom.matchAll(/<td[^>]*>\s*(\d+)\s*<\/td>/g)].map((match) => Number(match[1]));
   if (qtyCells.length !== 16 || qtyCells.reduce((sum, qty) => sum + qty, 0) !== 66) {
