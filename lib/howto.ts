@@ -171,7 +171,7 @@ export function parseApexEvoFrameHowto(markdown: string): HowtoDoc {
     "Lower main plate, 3 mm",
     "Arm, 5.5 mm",
     "Arms keystone, 5 mm",
-    "Camera plate",
+    "Camera plate, 5 mm",
     "M3 × 20 mm standoff",
     "M3 × 28 mm standoff",
     "Load-spreading cone washer",

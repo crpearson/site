@@ -17,7 +17,7 @@ This is the hardware in the assembled frame: 16 part types, 66 components.
 | Lower main plate, 3 mm | 1 | Carbon fiber |
 | Arm, 5.5 mm | 4 | Carbon fiber |
 | Arms keystone, 5 mm | 1 | Carbon fiber |
-| Camera plate | 2 | Anodized 7075-T6 aluminum |
+| Camera plate, 5 mm | 2 | Anodized 7075-T6 aluminum |
 | M3 × 20 mm standoff | 4 | Anodized 7075-T6 aluminum |
 | M3 × 28 mm standoff | 2 | Anodized 7075-T6 aluminum |
 | Load-spreading cone washer | 8 | Anodized 7075-T6 aluminum |
