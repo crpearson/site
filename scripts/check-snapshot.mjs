@@ -82,7 +82,7 @@ function compareTime(a, b) {
 }
 
 const v4 = parseCsv(fs.readFileSync(path.join(root, "data/v2/ir_store_v4.public.csv"), "utf8"));
-if (v4.length !== 396) fail(`expected 396 ir_store_v4 rows, got ${v4.length}`);
+if (v4.length !== 397) fail(`expected 397 ir_store_v4 rows, got ${v4.length}`);
 
 const spot = v4.find((row) => row.pack_uid === "CNHL-2026-001" && row.session === "2026-10-09");
 const spotCells = spot ? [1, 2, 3, 4, 5, 6].map((index) => Number(spot[`c${index}_mOhm`]).toFixed(1)).join(",") : "";
@@ -128,8 +128,8 @@ const latestAvg = (uid) => {
   return rows[rows.length - 1];
 };
 const fleetMean = slotted.reduce((sum, pack) => sum + Number(latestAvg(pack.pack_uid).avg_mOhm), 0) / slotted.length;
-if (slotted.length !== 24 || fleetMean.toFixed(3) !== "3.023") {
-  fail(`fleet mean ${fleetMean} over ${slotted.length}, expected 3.023 mΩ over 24`);
+if (slotted.length !== 24 || fleetMean.toFixed(3) !== "3.024") {
+  fail(`fleet mean ${fleetMean} over ${slotted.length}, expected 3.024 mΩ over 24`);
 }
 const c1p4 = latestAvg("CNHL-2026-004");
 if (!c1p4 || c1p4.session !== "2026-11-01" || Number(c1p4.avg_mOhm) !== 2.833 || Number(c1p4.spread_mOhm) !== 2.1 || Number(c1p4.pack_SR_mOhm) !== 17 || Number(c1p4.floor_mV) !== 3708 || Number(c1p4.low_cell_gap_mV) !== 22) {
@@ -160,9 +160,9 @@ const expectedMeans = [
   // C1 is exactly 3.0125 mΩ; float order flips toFixed(3), so it is pinned to four places.
   ["C1", "2026-11-01", "3.0125"],
   ["C2", "2026-11-01", "3.119"],
-  // 2026-12-31: C3 and C4 charged, one pack per run; C4-P6 was not logged.
+  // 2026-12-31: C3 and C4 charged, one pack per run; all twelve packs logged.
   ["C3", "2026-12-31", "2.953"],
-  ["C4", "2026-12-31", "2.963"],
+  ["C4", "2026-12-31", "3.010"],
 ];
 for (const [series, session, mean] of expectedMeans) {
   const got = seriesMean(series);
@@ -222,7 +222,7 @@ if (methodologySha !== "41c9882c1d29535c60b0f752209c96109148718486c70620f2aaf8e2
 
 const chargeFile = fs.readFileSync(path.join(root, "data/v2/next_charge.json"));
 const chargeSha = createHash("sha256").update(chargeFile).digest("hex");
-if (chargeSha !== "ad5e3f2c527f4170d6e65208479871d6851daa402dffc9436ece0bd2ac50f021") {
+if (chargeSha !== "b1f526e1f49f1193137e980a8c0abec4531e1a5d179f0218dcc740156a2df51e") {
   fail(`next_charge.json sha256 is ${chargeSha}`);
 }
 const doc = loadNextChargeV4(root);
