@@ -2204,8 +2204,8 @@ assertDerived();
  * sets CHECK_SNAPSHOT and loads this module. The site build does not.
  */
 function assertSnapshot() {
-  if (measurements.length !== 395 || v4Rows.length !== 395) {
-    throw new Error(`Expected 395 measurements, got ${measurements.length}`);
+  if (measurements.length !== 396 || v4Rows.length !== 396) {
+    throw new Error(`Expected 396 measurements, got ${measurements.length}`);
   }
   const sample = measurements.find((row) => row.uid === "CNHL-2026-001" && row.session === "2026-10-09");
   if (!sample || sample.cells.map((cell) => cell.toFixed(1)).join(",") !== "3.2,2.9,2.5,2.2,3.0,2.8") {
@@ -2397,8 +2397,8 @@ function assertSnapshot() {
       }
       continue;
     }
-    // 2026-12-31: ten packs have a log; C4-P5 and C4-P6 were not logged.
-    const logged1231 = label !== "C4-P5" && label !== "C4-P6";
+    // 2026-12-31: eleven packs have a log; C4-P6 was not logged.
+    const logged1231 = label !== "C4-P6";
     const count = (label === "C3-P2" ? 4 : 5) + (logged1024 ? 1 : 0) + (logged1031 ? 1 : 0) + 8 + (logged1231 ? 1 : 0);
     const latest = logged1231 ? "2026-12-31" : "2026-12-25";
     if (!pack || pack.chargeCount !== count || pack.chargeMode !== "parallel" || pack.purchaseDate !== "2026-10-13") {
@@ -2458,8 +2458,8 @@ function assertSnapshot() {
   if (movedEvent("CNHL-2026-001")) throw new Error("CNHL-2026-001 should have no move on the site");
 
   const stats = headline();
-  if (stats.mean.toFixed(3) !== "3.029" || stats.counted !== 24) {
-    throw new Error(`Fleet mean is ${stats.mean} over ${stats.counted}, expected 3.029 mΩ over 24 slotted packs`);
+  if (stats.mean.toFixed(3) !== "3.023" || stats.counted !== 24) {
+    throw new Error(`Fleet mean is ${stats.mean} over ${stats.counted}, expected 3.023 mΩ over 24 slotted packs`);
   }
   const rows = statusRows();
   const c1p4 = rows.find((row) => row.label === "C1-P4");
@@ -2482,9 +2482,9 @@ function assertSnapshot() {
   // C1 2026-11-01 mean is exactly 3.0125 mΩ; float order makes toFixed(3) flip between 3.012 and 3.013, so pin four places.
   if (lastOf("C1")?.toFixed(4) !== "3.0125") throw new Error(`C1 series mean last is ${lastOf("C1")}`);
   if (lastOf("C2")?.toFixed(3) !== "3.119") throw new Error(`C2 series mean last is ${lastOf("C2")}`);
-  // 2026-12-31: C3 2.953 mΩ, C4 exactly 2.9665 mΩ (C4-P5 and C4-P6 were not logged).
+  // 2026-12-31: C3 2.953 mΩ, C4 2.963 mΩ (C4-P6 was not logged).
   if (lastOf("C3")?.toFixed(3) !== "2.953") throw new Error(`C3 series mean last is ${lastOf("C3")}`);
-  if (lastOf("C4")?.toFixed(4) !== "2.9665") throw new Error(`C4 series mean last is ${lastOf("C4")}`);
+  if (lastOf("C4")?.toFixed(3) !== "2.963") throw new Error(`C4 series mean last is ${lastOf("C4")}`);
   const at = (id: string) => model.categories.findIndex((category) => category.id === id);
   const c1Fleet = model.fleets.find((fleet) => fleet.id === "C1");
   const c2Fleet = model.fleets.find((fleet) => fleet.id === "C2");
