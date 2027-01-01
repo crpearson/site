@@ -71,11 +71,59 @@ export function shownWhen(primary: string, alternate?: string): string {
   return "undated";
 }
 
-/** Prose stays verbatim except an internal session id is not shown. */
+/**
+ * Plain-language pass for recorded notes that readers see on pack pages.
+ * Only wording changes: abbreviations are spelled out, units are written the
+ * way the rest of the site writes them, and arrows between numbers become "to".
+ * Numbers, dates and pack labels are left as recorded.
+ */
+const PLAIN_WORDS: [RegExp, string][] = [
+  [/\[130-line charge-per-cell mAh; was mislabelled mOhm\]/g, "(from the old charge-taken reading in mAh, which had been mislabeled as mΩ)"],
+  [/\bday-0 = storage_end of short\b/g, "day 0 is the end of a short"],
+  [/\bstorage_end\b/g, "storage end"],
+  [/\bcharge_mode individual\b/g, "charged on its own"],
+  [/\bcharge_mode\b/g, "charge mode"],
+  [/\bS_R\b/g, "whole-pack IR"],
+  [/\bmOhm\b/g, "mΩ"],
+  [/\bCell([1-6])\b/g, "Cell $1"],
+  [/\blowest cell Cell\b/g, "lowest cell, Cell"],
+  [/\bimb\b/g, "imbalance"],
+  [/\bSD\b/g, "self-discharge"],
+  [/\bFP\b/g, "fingerprint"],
+  [/\bEYE\b/g, "watch"],
+  [/\bspr\b/g, "spread"],
+  [/\bvs\b/g, "vs."],
+  [/\bvs\.\./g, "vs."],
+  [/(\d)\s*(?:→|->)\s*(\d)/g, "$1 to $2"],
+  [/([A-Za-z])->([A-Za-z])/g, "$1, then $2"],
+  [/\s(?:→|->)\s/g, ", then "],
+  [/(\d+(?:\.\d+)?\s*(?:mV|V)) or more more than\b/g, "at least $1 more than"],
+  [/\btravelling\b/g, "traveling"],
+  [/\bbehaviour\b/g, "behavior"],
+  [/\bageing\b/g, "aging"],
+  [/\bjudgement\b/g, "judgment"],
+  [/\bfloor EYE floor\b/g, "floor watch: floor"],
+  [/\bEYE\b/g, "watch"],
+  [/\bvs\. eve\b/g, "vs. the evening"],
+  [/self-discharge≥(\d+)/g, "self-discharge (threshold $1)"],
+  [/\bbake-off\b/g, "brand comparison"],
+];
+
+export function plainNote(text: string): string {
+  let out = text;
+  for (const [pattern, replacement] of PLAIN_WORDS) out = out.replace(pattern, replacement);
+  return out;
+}
+
+/**
+ * Prose stays verbatim except an internal session id is not shown.
+ * Session ids are S plus exactly three digits (S071 through S413), so a model
+ * number such as the Chargery S1500 is left alone.
+ */
 export function publicProse(text: string): string {
-  const withoutLists = text.replace(/\(\s*S\d+(?:\s*\/\s*S\d+)+\s*\)/g, "");
-  const replaced = withoutLists.replace(/\bS\d+\b/g, "an undated night");
-  return replaced.replace(/[ \t]{2,}/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  const withoutLists = text.replace(/\(\s*S\d{3}(?:\s*\/\s*S\d{3})+\s*\)/g, "");
+  const replaced = withoutLists.replace(/\bS\d{3}\b/g, "an undated night");
+  return plainNote(replaced.replace(/[ \t]{2,}/g, " ").replace(/\s+([,.;:])/g, "$1").trim());
 }
 
 export function shortSession(id: string): string {

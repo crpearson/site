@@ -7,7 +7,7 @@ import { brandCards, fleetModel, headline, seriesBlocks } from "@/lib/fleet";
 import { callChipText } from "@/lib/lamp";
 
 export const metadata: Metadata = {
-  title: "Brand bake-off",
+  title: "Brand comparison",
   description:
     "Catalog prices for my CNHL Black Series V2 packs and the brands I'm comparing them with, checked 2026-09-23. No cost per cycle yet.",
 };
@@ -59,7 +59,7 @@ export default function BakeoffPage() {
     <div className="space-y-8">
       <header>
         <p className="eyebrow">Catalog comparison · prices checked {checked}</p>
-        <h1 className="h1 mt-2">Brand bake-off</h1>
+        <h1 className="h1 mt-2">Brand comparison</h1>
         <p className="page-intro mt-4">
           This puts the packs I own next to brands I haven&apos;t bought. The owned series are the ones in
           service. Catalog prices are shop prices, not what I paid, and purchase date, price and vendor stay
@@ -72,7 +72,7 @@ export default function BakeoffPage() {
       {owned.map((brand) => (
         <Panel key={brand.id} accent="signal" eyebrow="Owned" title={`${brand.brand} ${brand.series}`}>
           <p className="note">
-            Fleets {brand.ownedFleets.join(" and ")} · {brand.cells}S · catalog {brand.capacityMah}{" "}
+            Series {brand.ownedFleets.length > 2 ? brand.ownedFleets.slice(0, -1).join(", ") + " and " + brand.ownedFleets[brand.ownedFleets.length - 1] : brand.ownedFleets.join(" and ")} · {brand.cells}S · catalog {brand.capacityMah}{" "}
             mAh · {brand.connector} · {brand.chemistry}
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -138,7 +138,7 @@ export default function BakeoffPage() {
       <div className="grid gap-3 md:grid-cols-2">
         {candidates.map((brand) => (
           <article key={brand.id} className="panel" data-accent="ruleb">
-            <p className="eyebrow">Not owned · bake-off</p>
+            <p className="eyebrow">Not owned · comparison</p>
             <h2 className="panel-title mt-1">
               {brand.brand} {brand.series}
             </h2>
