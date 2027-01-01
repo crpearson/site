@@ -804,6 +804,12 @@ body {
   transform: none;
 }
 
+.x-label-before-end {
+  left: auto !important;
+  right: 7.5ch;
+  transform: none;
+}
+
 .legend-note {
   flex: 1 1 100%;
   max-width: 100%;
