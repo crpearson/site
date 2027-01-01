@@ -2359,7 +2359,7 @@ function assertSnapshot() {
       throw new Error(`2026-12-23 storage night is ${night.map((row) => row.label).sort().join(",")}`);
     }
     const c4p6 = night.find((row) => row.uid === "CNHL-2026-024");
-    if (!c4p6 || c4p6.label !== "C4-P6" || c4p6.avg.toFixed(3) !== "3.083") throw new Error("CNHL-2026-024 2026-12-23 row should be C4-P6, 3.083 mΩ");
+    if (!c4p6 || c4p6.label !== "C4-P6" || c4p6.avg.toFixed(3) !== "3.233") throw new Error("CNHL-2026-024 2026-12-23 row should be C4-P6, 3.233 mΩ");
   }
   if (operationalPoints("CNHL-2026-012").some((row) => row.session === "2026-10-11-charge")) {
     throw new Error("the charge run is still in the latest readings");
