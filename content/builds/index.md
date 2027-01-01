@@ -1,4 +1,4 @@
-Quads I fly. Story, parts, photos, and where each one stands.
+This is where my build logs will go. Right now there's only one entry, and it's a dead end: an Apex Evo 5 + FETtec attempt that I keep as history, not as a build to copy.
 
 ## Dead ends
 

@@ -9,7 +9,7 @@ imageAlt: TrueRC X-AIR 5.8 MK II combo stubby set for HDZero goggles
 
 # TrueRC X-AIR 5.8 MK II goggle antennas
 
-These are my goggle antennas: the combo stubby set in RHCP. I like them because they're designed and made in Quebec, Canada, not China. TrueRC is widely regarded as a high-quality antenna maker, known for high gain, and it tests every antenna for SWR, impedance and radiation pattern before it ships. The X-AIR patch sits low on the goggles and slides right onto the rails, and the knurled SMA connectors tighten by hand.
+These are my goggle antennas: the combo stubby set in RHCP. I like them because they're designed and made in Quebec, Canada, not China. TrueRC has a good reputation for high-quality, high-gain antennas, and it tests every antenna for SWR, impedance and radiation pattern before it ships. The X-AIR patch sits low on the goggles and slides right onto the rails, and the knurled SMA connectors tighten by hand.
 
 | Spec | Value |
 | --- | --- |

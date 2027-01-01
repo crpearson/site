@@ -143,7 +143,7 @@ export default async function PackPage({ params }: PageProps<"/batteries/pack/[i
         {pack.lineage ? <p className="text-lg">{pack.lineage}</p> : null}
         <p className="max-w-3xl text-lg leading-relaxed">{publicProse(pack.call.reason)}</p>
         <p className="note">
-          {callChipText(pack.call.status)} · {pack.row.chargeCount} storage charges
+          {callChipText(pack.call.status)} · {pack.row.chargeCount} storage {pack.row.chargeCount === 1 ? "charge" : "charges"}
         </p>
         {pack.row.restPool ? (
           <p className="note">
@@ -215,7 +215,7 @@ export default async function PackPage({ params }: PageProps<"/batteries/pack/[i
             {pack.row.sr != null ? (
               <>
                 {" "}
-                · S_R <IrFigure value={pack.row.sr} provisional={pack.row.provisional} unit />
+                · pack IR <IrFigure value={pack.row.sr} provisional={pack.row.provisional} unit />
               </>
             ) : (
               ""
@@ -237,7 +237,7 @@ export default async function PackPage({ params }: PageProps<"/batteries/pack/[i
                   <th scope="col">Session</th>
                   <th scope="col">Avg ({IR_UNIT})</th>
                   <th scope="col">Spread ({IR_UNIT})</th>
-                  <th scope="col">S_R ({IR_UNIT})</th>
+                  <th scope="col">Pack IR ({IR_UNIT})</th>
                 </tr>
               </thead>
               <tbody>
@@ -276,7 +276,7 @@ export default async function PackPage({ params }: PageProps<"/batteries/pack/[i
                   <th scope="col">Night</th>
                   <th scope="col">Avg ({IR_UNIT})</th>
                   <th scope="col">Spread ({IR_UNIT})</th>
-                  <th scope="col">S_R ({IR_UNIT})</th>
+                  <th scope="col">Pack IR ({IR_UNIT})</th>
                   <th scope="col">Floor (mV)</th>
                   <th scope="col">Gap (mV)</th>
                 </tr>
@@ -421,7 +421,7 @@ export default async function PackPage({ params }: PageProps<"/batteries/pack/[i
           columnLabels={["Cell 1", "Cell 2", "Cell 3", "Cell 4", "Cell 5", "Cell 6"]}
           min={Math.min(...historyValues)}
           max={Math.max(...historyValues)}
-          caption="Each night is one row. A dash means this pack wasn't charged that night. On the line chart, a faint dotted join connects the readings on either side, with no value filled in. Nothing is drawn before the first reading or after the last."
+          caption="Each night is one row. A dash means this pack wasn't charged that night."
           rows={pack.categories.flatMap((category, index) =>
             nightUnpublished(category.id, pack.series) || nonStorageSession(category.id)
               ? []
@@ -448,8 +448,7 @@ export default async function PackPage({ params }: PageProps<"/batteries/pack/[i
           Cell, average and spread figures are in {IR_UNIT}. A Rest pool night is labeled Rest pool: the
           pack was off every board and wasn&apos;t charged. Not charged means the pack was in service and
           wasn&apos;t logged that night. On the charts, a faint dotted line joins the readings on either side
-          of that night, and that night has no value. Nothing is drawn before the first reading or after
-          the last. A star is a partial night, which is different. Nights before this pack was
+          of that night, and that night has no value. A star is a partial night, which is different. Nights before this pack was
           commissioned aren&apos;t marked, and readings from before a move stay on this line.
         </p>
         <div className="table-wrap scroll-cue mt-3" data-scroll-ok="">

@@ -7,7 +7,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/batteries/", label: "Batteries" },
   { href: "/builds/", label: "Drone Builds" },
-  { href: "/gear/", label: "Suggested Equipment", short: "Gear" },
+  { href: "/gear/", label: "Gear I use", short: "Gear" },
   { href: "/howtos/", label: "HOWTOs" },
   { href: "/about/", label: "About" },
 ] as const;

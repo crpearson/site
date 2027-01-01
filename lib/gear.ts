@@ -58,7 +58,7 @@ const APPROVED: Record<
     price: "$249.99 (checked Dec 6, 2026)",
     buyUrl: "https://www.progressiverc.com/collections/lipo-chargers/products/icharger-dx8",
     blurb:
-      "These are highly regarded chargers, and the build quality shows. The most important feature for me is logging. Every charge gets recorded, so I can track my packs over time and keep my parallel charging safe. The annoying part is that I have to pull the microSD card after every storage-charge session to get the logs off. I'm fixing that with a Raspberry Pi that will pull the logs automatically over USB. I don't run any 8S packs yet. I bought the DX8 to future-proof, so I won't have to replace my chargers when I do.",
+      "These are well-regarded chargers, and you can see it in the build quality. The most important feature for me is logging. Every charge gets recorded, so I can track my packs over time and keep my parallel charging safe. The annoying part is that I have to pull the microSD card after every storage-charge session to get the logs off. I'm fixing that with a Raspberry Pi that will pull the logs automatically over USB. I don't run any 8S packs yet. I bought the DX8 to future-proof, so I won't have to replace my chargers when I do.",
   },
   "hglrc-thor-6-port": {
     order: 3,
@@ -86,7 +86,7 @@ const APPROVED: Record<
     price: "$89.99 (checked Dec 6, 2026)",
     buyUrl: "https://truerc.com/55247-x-air-58-mk-ii-pair-hdzero-goggles",
     blurb:
-      "These are my goggle antennas: the combo stubby set in RHCP. I like them because they're designed and made in Quebec, Canada, not China. TrueRC is widely regarded as a high-quality antenna maker, known for high gain, and it tests every antenna for SWR, impedance and radiation pattern before it ships. The X-AIR patch sits low on the goggles and slides right onto the rails, and the knurled SMA connectors tighten by hand.",
+      "These are my goggle antennas: the combo stubby set in RHCP. I like them because they're designed and made in Quebec, Canada, not China. TrueRC has a good reputation for high-quality, high-gain antennas, and it tests every antenna for SWR, impedance and radiation pattern before it ships. The X-AIR patch sits low on the goggles and slides right onto the rails, and the knurled SMA connectors tighten by hand.",
   },
   "radiosky-v12-cnc-max-brown-gold": {
     order: 6,
@@ -113,7 +113,7 @@ const APPROVED: Record<
     price: "$169.99 (checked Dec 9, 2026)",
     buyUrl: "https://hdzero.us/products/hdzero-freestyle-v2-kit?variant=46011018215573",
     blurb:
-      "This is my go-to video system. It puts out an HDZero signal at 1W and runs at 90fps, and the resolution and image quality are good enough for me to enjoy. Chris Rosser tested it and measured over 1W on the low channels. I wish the camera did 16:9, but it doesn't. The stock antenna is fragile, so I swap it out. Even so, the kit still beats buying the VTX and Nano 90 camera separately.",
+      "This is my go-to video system. It puts out an HDZero signal at 1 W and runs at 90 fps, and the resolution and image quality are good enough for me to enjoy. Chris Rosser tested it and measured over 1 W on the low channels. I wish the camera did 16:9, but it doesn't. The stock antenna is fragile, so I swap it out. Even so, the kit still beats buying the VTX and Nano 90 camera separately.",
   },
   "truerc-singularity-58-ufl-lite-rhcp-72mm": {
     order: 9,
@@ -131,7 +131,7 @@ const APPROVED: Record<
     price: "$106.99 (checked Dec 10, 2026)",
     buyUrl: "https://www.racedayquads.com/products/impulserc-apex-evo-5-hd-freestyle-frame-kit",
     blurb:
-      "This is the frame I fly. I like it because it's excellent without being fancy. There's an elegant simplicity to it that I really enjoy, when so many frames feel over-engineered these days. I don't fly the DJI O4 Pro, so I appreciate that this frame doesn't have the enormous head that system needs. ImpulseRC is out of business now, but I have a stash of kits that should keep me going indefinitely, and if I ever run out, I can cut my own frame parts. I have no intention of ever changing frames. I designed most of the 3D-printed parts I use on it, to fit the video system and antenna and to protect the arms.\n\nA note on the SoloGood copies: the frame parts are very close to the original, but you can now only get the O4 Pro version, which is 4mm taller to fit DJI's enormous camera. Cutting down the standoffs won't really fix it, because the camera plates are taller too. If you want compatible carbon plates, SoloGood works. As a frame kit, though, it's moved a long way from the original design to fit that camera.",
+      "This is the frame I fly. I like it because it's excellent without being fancy. There's an elegant simplicity to it that I really enjoy, when so many frames feel over-engineered these days. I don't fly the DJI O4 Pro, so I appreciate that this frame doesn't have the enormous head that system needs. ImpulseRC is out of business now, but I have a stash of kits that should keep me going indefinitely, and if I ever run out, I can cut my own frame parts. I have no intention of ever changing frames. I designed most of the 3D-printed parts I use on it, to fit the video system and antenna and to protect the arms.\n\nA note on the SoloGood copies: the frame parts are very close to the original, but you can now only get the O4 Pro version, which is 4 mm taller to fit DJI's enormous camera. Cutting down the standoffs won't really fix it, because the camera plates are taller too. If you want compatible carbon plates, SoloGood works. As a frame kit, though, it's moved a long way from the original design to fit that camera.",
   },
 };
 

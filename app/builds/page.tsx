@@ -7,7 +7,7 @@ import { listBuilds } from "@/lib/builds";
 
 export const metadata: Metadata = {
   title: "Drone Builds",
-  description: "Build logs for the quads I fly, and the dead ends I am not repeating.",
+  description: "Build logs for the quads I fly. Right now the only entry is a dead end I am not repeating.",
 };
 
 export default function BuildsPage() {

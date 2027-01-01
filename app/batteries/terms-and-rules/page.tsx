@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Panel } from "@/components/Panel";
-import { publicSession } from "@/lib/format";
+import { plainNote, publicSession } from "@/lib/format";
 import { categories, chargers, metricLabels, siteMeta, thresholds } from "@/lib/fleet";
 import { formatValue } from "@/lib/format";
 import { IR_UNIT } from "@/lib/ir";
@@ -11,6 +11,21 @@ export const metadata: Metadata = {
   description:
     "How I measure my LiPo fleet: DX8 storage charges, charge rules v7, Rule B, and what the logs don't contain.",
 };
+
+/** Display wording for the recorded gap list. The data file keeps its original text. */
+function plainGap(gap: string): string {
+  return plainNote(gap)
+    .replace(
+      "C1 and C2 were last measured on 2026-10-11.",
+      "C1 and C2 were last measured on 2026-11-01.",
+    )
+    .replace(
+      "A row is flagged only when its ir_validation says so.",
+      "A reading is marked provisional only when its IR check says so.",
+    )
+    .replace("Bake-off prices", "Brand comparison prices")
+    .replace("No capacity in/out series — storage runs", "No capacity in/out series: storage runs");
+}
 
 export default function TermsAndRulesPage() {
   const spread = thresholds.spread_mohm;
@@ -78,15 +93,15 @@ export default function TermsAndRulesPage() {
           <p className="note">
             Internal resistance, in milliohms. Each cell&apos;s value is the median of the DX8&apos;s IR
             samples on that storage run, already in {IR_UNIT}. The pack average is the mean of the six
-            cells, and pack S_R is the whole-pack sample. I don&apos;t show line resistance. I also don&apos;t
+            cells, and the whole-pack IR is the charger&apos;s own reading for the pack. I don&apos;t show line resistance. I also don&apos;t
             show the old end-of-run charge line, because it&apos;s milliamp-hours, not IR.
           </p>
         </Panel>
         <Panel accent="rulea" eyebrow="Glossary" title="Spread">
           <p className="note">
             Intra-pack spread is the highest cell IR minus the lowest cell IR in one pack, in milliohms.
-            Caution is {formatValue("ir", thresholds.spread_mohm.caution_gte)} {IR_UNIT} or a hot cell,
-            two nights in a row. At {formatValue("ir", thresholds.spread_mohm.individual_gte)} {IR_UNIT}{" "}
+            Under the older rules, {formatValue("ir", thresholds.spread_mohm.caution_gte)} {IR_UNIT} or a hot cell,
+            two nights in a row, was a Caution. At {formatValue("ir", thresholds.spread_mohm.individual_gte)} {IR_UNIT}{" "}
             or more, on that same pattern, it gets a watch note.
           </p>
         </Panel>
@@ -110,7 +125,7 @@ export default function TermsAndRulesPage() {
             Arrival imbalance is the gap between the highest and lowest cell voltage at the start of the
             charge, in millivolts. The low-cell gap compares that lowest cell with the median of the other
             five. A 7-day rest test watches the weak cell after storage. A test with no reading yet stays
-            open until its due date. If a pack fails a rest test, it comes off the parallel board.
+            open until its due date. Under the current rules, the rest test is the self-discharge check, and a failed grade is a note only.
           </p>
         </Panel>
         <Panel accent="muted" eyebrow="Glossary" title="What is not here">
@@ -128,7 +143,8 @@ export default function TermsAndRulesPage() {
           <h2 className="panel-title mt-1">Parallel call</h2>
           <ul className="mt-4 space-y-2 font-mono text-sm">
             <li className="text-[var(--ok)]">Go. On its parallel board. This is the default.</li>
-            <li className="text-[var(--caution)]">Watch. A note only. The pack stays on its board.</li>
+            <li className="text-[var(--caution)]">Go, check first. On its board, but its resting voltage is checked before connecting.</li>
+            <li className="text-[var(--caution)]">Charges alone that night. It failed a board check, or has a single-cell IR step. That night only.</li>
             <li className="text-[var(--off)]">
               Pulled. Fire risk only: swelling or damage, heat, a very low cell, self-discharge, or abnormal charging. Not charged.
             </li>
@@ -150,7 +166,7 @@ export default function TermsAndRulesPage() {
           </ul>
           <p className="note mt-4">
             Before I connect anything, every pack on the board has to rest within {rest.go_lte.toFixed(2)}{" "}
-            V. A pack outside that range gets checked first and stays off the leads that night only. Its
+            V. A pack outside that range gets checked first and charges alone that night only. Its
             status doesn&apos;t change. I keep this separate from the parallel call so a spread note and a
             rest-delta check don&apos;t get read as the same limit.
           </p>
@@ -161,7 +177,7 @@ export default function TermsAndRulesPage() {
         <p className="note">
           No chart gets a made-up value. Every recorded reading for a pack is joined to the next one,
           including charge-alone nights, rest-test nights and nights from before a move. The fleet charts
-          (series mean, pack trends, Rule B and the bake-off) draw that line solid through a night with no
+          (series mean, pack trends, Rule B and the brand comparison) draw that line solid through a night with no
           reading. A pack page, and the sparkline on a pack tile, use a faint dotted line across a night
           that pack wasn&apos;t charged. Nothing is drawn before the first reading or after the last, and a
           pack with only its first reading is a single point. If the series ran and the metric doesn&apos;t
@@ -182,7 +198,7 @@ export default function TermsAndRulesPage() {
       <Panel accent="muted" eyebrow="Still open" title="Gaps">
         <ul className="list-disc space-y-2 pl-4 text-sm leading-relaxed">
           {siteMeta.gaps.map((gap) => (
-            <li key={gap}>{gap}</li>
+            <li key={gap}>{plainGap(gap)}</li>
           ))}
         </ul>
       </Panel>

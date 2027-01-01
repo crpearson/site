@@ -9,7 +9,7 @@ imageAlt: HDZero Freestyle V2 kit with VTX, Nano 90 V2 camera and RHCP antenna
 
 # HDZero Freestyle V2 kit
 
-This is my go-to video system. It puts out an HDZero signal at 1W and runs at 90fps, and the resolution and image quality are good enough for me to enjoy. Chris Rosser tested it and measured over 1W on the low channels. I wish the camera did 16:9, but it doesn't. The stock antenna is fragile, so I swap it out. Even so, the kit still beats buying the VTX and Nano 90 camera separately.
+This is my go-to video system. It puts out an HDZero signal at 1 W and runs at 90 fps, and the resolution and image quality are good enough for me to enjoy. Chris Rosser tested it and measured over 1 W on the low channels. I wish the camera did 16:9, but it doesn't. The stock antenna is fragile, so I swap it out. Even so, the kit still beats buying the VTX and Nano 90 camera separately.
 
 | Spec | Value |
 | --- | --- |
@@ -17,6 +17,6 @@ This is my go-to video system. It puts out an HDZero signal at 1W and runs at 90
 | VTX video modes | 720p60, 1080p30, 540p60 and 540p90 |
 | Camera modes | 720 × 540 at 90 or 60 fps; 960 × 720 at 60 fps |
 | Camera field of view | 162° diagonal, 132° horizontal, 101° vertical |
-| RF output | 25 mW and 200 mW out of the box; rated up to 900 mW on R1 with a license, measured over 1W by Chris Rosser |
+| RF output | 25 mW and 200 mW out of the box; rated up to 900 mW on R1 with a license, measured over 1 W by Chris Rosser |
 | Power | 7–25 V input; 6–15 W draw |
 | VTX size and weight | 29 × 30 × 14 mm; 22.3 g; 20 × 20 mm M2 mounting |

@@ -133,9 +133,20 @@ function softenLead(text: string): string {
  */
 export function callChipText(status: string): string {
   const match = status.match(/^PARALLEL\s+([\s\S]+?)\s+\|\s+SERVICE\s+([\s\S]+)$/i);
-  if (match) return `Parallel ${softenLead(match[1].trim())} | ${match[2].trim()}`;
-  if (/^PARALLEL\s+/i.test(status)) return `Parallel ${softenLead(status.replace(/^PARALLEL\s+/i, "").trim())}`;
-  return softenLead(status.trim());
+  if (match) return plainCallLabel(`Parallel ${softenLead(match[1].trim())} | ${match[2].trim()}`);
+  if (/^PARALLEL\s+/i.test(status)) return plainCallLabel(`Parallel ${softenLead(status.replace(/^PARALLEL\s+/i, "").trim())}`);
+  return plainCallLabel(softenLead(status.trim()));
+}
+
+/** Old one-word calls used shorthand. Show the plain word instead. */
+function plainCallLabel(text: string): string {
+  return text
+    .replace(/\bEYE\b/gi, "watch")
+    .replace(/\bspr\b/gi, "spread")
+    .replace(/\bonboard\b/gi, "on the board")
+    .replace(/\bCaution floor watch\b/, "Caution, floor watch")
+    .replace(/\bCaution spread\b/, "Caution, spread");
+
 }
 
 /** Lamp for the parallel half of a Rules v3 call. Older one-word calls still map. */

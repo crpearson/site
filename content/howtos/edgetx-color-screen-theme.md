@@ -77,7 +77,7 @@ What each color does (from the EdgeTX theme docs):
 - **EDIT**: a field's background while you're changing it. I use the same copper as SECONDARY1.
 - **ACTIVE**: active buttons and toggles. Dark brown.
 - **WARNING**: warning text. Red-orange, because warnings should look like warnings.
-- **DISABLED**: greyed-out items.
+- **DISABLED**: grayed-out items.
 
 EdgeTX 2.12 added two optional keys, **QM_BG** and **QM_FG**, for the Quick Menu background and foreground. Mine doesn't set them yet. Add them if you want full control on 2.12.
 

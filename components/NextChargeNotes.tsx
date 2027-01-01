@@ -1,4 +1,5 @@
 import { loadNextChargeV4, type NextChargeV4 } from "@/lib/next-charge.mjs";
+import { plainNote } from "@/lib/format";
 
 function NoteList({ items }: { items: { label: string; note: string }[] }) {
   if (items.length === 0) return <p className="note mt-2">None.</p>;
@@ -107,7 +108,7 @@ function tersePerformanceNote(note: string): string {
     .filter(Boolean)
     .join("/");
   const dates = [...series[3].matchAll(/\d{4}-(\d{2}-\d{2})/g)].map((match) => match[1]);
-  const span = dates.length > 1 ? `${dates[0]}→${dates[dates.length - 1]}` : (dates[0] ?? "");
+  const span = dates.length > 1 ? `${dates[0]} to ${dates[dates.length - 1]}` : (dates[0] ?? "");
   return `low Cell ${series[1]} (${gaps} mV${span ? `, ${span}` : ""})`;
 }
 
@@ -211,10 +212,10 @@ export function NextChargeNotes({ doc }: { doc: NextChargeV4 }) {
           Self-discharge checks
         </h2>
         <div className="mt-3 space-y-2">
-          <p className="note">{checks.pull_rule}</p>
-          <p className="note">{checks.how_we_check}</p>
-          <p className="note">{checks.longer_gaps}</p>
-          <p className="note">{checks.performance_grade}</p>
+          <p className="note">{plainNote(checks.pull_rule)}</p>
+          <p className="note">{plainNote(checks.how_we_check).replace(/^([a-z])/, (c) => c.toUpperCase())}</p>
+          <p className="note">{plainNote(checks.longer_gaps).replace(/^([a-z])/, (c) => c.toUpperCase())}</p>
+          <p className="note">{plainNote(checks.performance_grade).replace(/^([a-z])/, (c) => c.toUpperCase())}</p>
         </div>
         {checks.open.length === 0 ? (
           <p className="note mt-3">None.</p>
@@ -229,7 +230,7 @@ export function NextChargeNotes({ doc }: { doc: NextChargeV4 }) {
                   <p className="font-mono text-sm">
                     {item.label} {testId} cell {cell}
                   </p>
-                  <p className="note mt-1">{item.completes_from}</p>
+                  <p className="note mt-1">{plainNote(item.completes_from)}</p>
                 </li>
               );
             })}

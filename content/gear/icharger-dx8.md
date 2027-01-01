@@ -10,7 +10,7 @@ imageAlt: iCharger DX8 charger, top view
 
 # iCharger DX8
 
-These are highly regarded chargers, and the build quality shows. The most important feature for me is logging. Every charge gets recorded, so I can track my packs over time and keep my parallel charging safe. The annoying part is that I have to pull the microSD card after every storage-charge session to get the logs off. I'm fixing that with a Raspberry Pi that will pull the logs automatically over USB. I don't run any 8S packs yet. I bought the DX8 to future-proof, so I won't have to replace my chargers when I do.
+These are well-regarded chargers, and you can see it in the build quality. The most important feature for me is logging. Every charge gets recorded, so I can track my packs over time and keep my parallel charging safe. The annoying part is that I have to pull the microSD card after every storage-charge session to get the logs off. I'm fixing that with a Raspberry Pi that will pull the logs automatically over USB. I don't run any 8S packs yet. I bought the DX8 to future-proof, so I won't have to replace my chargers when I do.
 
 | Spec | Value |
 | --- | --- |

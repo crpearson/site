@@ -54,7 +54,7 @@ export function PackTile({ slot }: { slot: SlotTile }) {
         <span>{slot.latestSession ? slot.latestSession.slice(5) : "—"}</span>
         {slot.sr == null ? null : (
           <span className="num">
-            · S_R <IrFigure value={slot.sr} provisional={slot.provisional} unit />
+            · pack IR <IrFigure value={slot.sr} provisional={slot.provisional} unit />
           </span>
         )}
         {slot.lowGap == null ? null : <span className="num">· gap {slot.lowGap} mV</span>}
