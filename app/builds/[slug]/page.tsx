@@ -18,9 +18,7 @@ export async function generateMetadata({
   if (!build) return { title: "Drone build" };
   const deadEnd = build.status === "dead-end";
   const title = deadEnd ? build.title : `${build.title}, iteration ${build.iteration}`;
-  const description = deadEnd
-    ? build.summary
-    : `Iteration ${build.iteration} of the ${build.line} build: ${build.title}. It still does not fly right.`;
+  const description = build.summary;
   return {
     title,
     description,

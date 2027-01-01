@@ -133,8 +133,7 @@ export default function BatteriesPage() {
               </span>
             </p>
             <p className="stat-sub">
-              <IrFigure value={stats.mean} provisional={fleetIncludesProvisional} unit /> across {stats.counted}{" "}
-              packs still in a slot, not counting rest-test day 0.
+              across {stats.counted} packs still in a slot, not counting rest-test day 0.
               {fleetIncludesProvisional ? <ProvisionalLegend /> : null}
             </p>
           </article>
@@ -173,9 +172,8 @@ export default function BatteriesPage() {
         title="Series mean IR"
         action={
           <span className="note">
-            {IR_UNIT} · A series with one reading is a single point. After that, the line runs solid
-            through any night the series wasn&apos;t measured, with nothing filled in. The mean only averages
-            packs measured in that series that night, and it leaves out rest-test day 0.
+            {IR_UNIT} · The mean only averages packs measured in that series that night, and it leaves out
+            rest-test day 0.
           </span>
         }
       >
@@ -250,7 +248,7 @@ export default function BatteriesPage() {
           Packs
         </h2>
         <p className="note">
-          Each card shows one status word. Status calls adds one advisory when the latest check has one.
+          Each card shows one status word. The Status calls table below adds an advisory when the latest check has one.
           The full note is on the pack page.
         </p>
         {blocks.map((block) => (
@@ -390,12 +388,9 @@ export default function BatteriesPage() {
             Trends
           </h2>
           <p className="note mt-1">
-            A star marks a partial night, one that didn&apos;t include every pack. It&apos;s left incomplete. On
-            these fleet charts, a solid line joins every recorded reading for a pack, including nights
-            under an earlier label, and runs through any night with no reading. Nothing is filled in. A
-            pack with only its first reading is a single point. A partial night with a reading is still a
-            normal point, and the series mean still averages only the packs measured in that series that
-            night.
+            A star marks a partial night, one that didn&apos;t include every pack. It&apos;s left incomplete. The
+            lines follow the same rules as the charts above, and a partial night with a reading is still a
+            normal point.
           </p>
         </div>
         <div className="grid gap-3 lg:grid-cols-2">

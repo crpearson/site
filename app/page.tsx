@@ -1,10 +1,68 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ProvisionalMark } from "@/components/ProvisionalMark";
 import { chargedIndividually, headline, siteMeta, statusRows } from "@/lib/fleet";
 import { IR_UNIT } from "@/lib/ir";
+
+const updates: { date: string; body: ReactNode }[] = [
+  {
+    date: "2026-11-02",
+    body: (
+      <>
+      Apex Evo 5 + FETtec is filed as a dead end. SoloGood&apos;s frame stretch, kept as history.{" "}
+      <Link href="/builds/apex-evo-5-fettec/">The dead end</Link>
+      </>
+    ),
+  },
+  {
+    date: "2026-10-23",
+    body: (
+      <>
+      New guide: how to make an EdgeTX color-screen theme.{" "}
+      <Link href="/howtos/edgetx-color-screen-theme/">Read the HOWTO</Link>
+      </>
+    ),
+  },
+  {
+    date: siteMeta.lastIngest,
+    body: (
+      <>
+      Battery log updated through <span className="nw">{siteMeta.lastIngest}</span>: {siteMeta.rowCount}{" "}
+      measurements across {siteMeta.sessionCount} nights. <Link href="/batteries/">Fleet</Link>
+      </>
+    ),
+  },
+  {
+    date: "2026-10-18",
+    body: (
+      <>
+      Rest tests passed: <span className="nw">C2-P2</span> cell 6 and <span className="nw">C1-P4</span> cell
+      1 (<span className="nw">C1-P1</span> cell 6 passed on <span className="nw">2026-10-17</span>).{" "}
+      <span className="nw">C1-P4</span> and <span className="nw">C2-P2</span> are back in rotation.
+      </>
+    ),
+  },
+  {
+    date: "2026-10-17",
+    body: (
+      <>
+      Charge rules updated to v7. <Link href="/batteries/methodology/">How I test</Link>
+      </>
+    ),
+  },
+  {
+    date: "2026-10-13",
+    body: (
+      <>
+      C3 and C4 join the rotation: CNHL V2 6S 1300 Black.{" "}
+      <Link href="/batteries/bakeoff/">Brand comparison</Link>
+      </>
+    ),
+  },
+];
 
 export const metadata: Metadata = {
   title: { absolute: "Lost Penny FPV — wtfpv.com" },
@@ -48,9 +106,9 @@ export default function HomePage() {
             <span className="go">Open Drone Builds →</span>
           </Link>
           <Link className="card section-card" href="/gear/">
-            <h3>Suggested Equipment</h3>
+            <h3>Gear I use</h3>
             <p>A short list of gear I&apos;d actually recommend.</p>
-            <span className="go">Open Gear →</span>
+            <span className="go">Open Gear I use →</span>
           </Link>
           <Link className="card section-card" href="/howtos/">
             <h3>HOWTOs</h3>
@@ -116,60 +174,16 @@ export default function HomePage() {
       <section className="home-section">
         <h2 className="section-title">What&apos;s new</h2>
         <ul className="updates">
-          <li>
-            <time dateTime="2026-11-02">
-              <span className="nw">2026-11-02</span>
-            </time>
-            <span>
-              Apex Evo 5 + FETtec is filed as a dead end. SoloGood&apos;s frame stretch, kept as history.{" "}
-              <Link href="/builds/apex-evo-5-fettec/">The dead end</Link>
-            </span>
-          </li>
-          <li>
-            <time dateTime="2026-10-23">
-              <span className="nw">2026-10-23</span>
-            </time>
-            <span>
-              New guide: how to make an EdgeTX color-screen theme.{" "}
-              <Link href="/howtos/edgetx-color-screen-theme/">Read the HOWTO</Link>
-            </span>
-          </li>
-          <li>
-            <time dateTime={siteMeta.lastIngest}>
-              <span className="nw">{siteMeta.lastIngest}</span>
-            </time>
-            <span>
-              Battery log updated through <span className="nw">{siteMeta.lastIngest}</span>: {siteMeta.rowCount}{" "}
-              measurements across {siteMeta.sessionCount} nights. <Link href="/batteries/">Fleet</Link>
-            </span>
-          </li>
-          <li>
-            <time dateTime="2026-10-18">
-              <span className="nw">2026-10-18</span>
-            </time>
-            <span>
-              Rest tests passed: <span className="nw">C2-P2</span> cell 6 and <span className="nw">C1-P4</span> cell
-              1 (<span className="nw">C1-P1</span> cell 6 passed on <span className="nw">2026-10-17</span>).{" "}
-              <span className="nw">C1-P4</span> and <span className="nw">C2-P2</span> are back in rotation.
-            </span>
-          </li>
-          <li>
-            <time dateTime="2026-10-17">
-              <span className="nw">2026-10-17</span>
-            </time>
-            <span>
-              Charge rules updated to v7. <Link href="/batteries/methodology/">How I test</Link>
-            </span>
-          </li>
-          <li>
-            <time dateTime="2026-10-13">
-              <span className="nw">2026-10-13</span>
-            </time>
-            <span>
-              C3 and C4 join the rotation: CNHL V2 6S 1300 Black.{" "}
-              <Link href="/batteries/bakeoff/">Brand comparison</Link>
-            </span>
-          </li>
+          {[...updates]
+            .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+            .map((item) => (
+              <li key={item.date}>
+                <time dateTime={item.date}>
+                  <span className="nw">{item.date}</span>
+                </time>
+                <span>{item.body}</span>
+              </li>
+            ))}
         </ul>
       </section>
     </div>
