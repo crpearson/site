@@ -1,8 +1,8 @@
 {
   "schema": "next_charge/v4.1",
   "rules": "v7",
-  "as_of_session": "2026-12-25",
-  "as_of_date_pt": "2026-12-25",
+  "as_of_session": "2026-12-31",
+  "as_of_date_pt": "2026-12-31",
   "measurement": {
     "rest_rule": "Resting voltage is read at least 90 minutes after a charge or flight.",
     "ir_rule": "IR is measured solo only (one pack on a channel); IR read on a parallel board is not used.",
@@ -1608,7 +1608,7 @@
       "last_rule_b_over": [],
       "last_rule_b_basis": "no parallel board night recorded yet for this series",
       "outlook_rule_b": {
-        "value_v": 0.007,
+        "value_v": 0.01,
         "packs": [
           "C3-P1",
           "C3-P2",
@@ -1618,14 +1618,14 @@
           "C3-P6"
         ],
         "basis": "pack voltage at the end of each pack's latest storage run with an end reading (advice only)",
-        "session": "2026-12-25",
+        "session": "2026-12-31",
         "limit_v": 0.6,
         "call": "GO",
         "check_first": [],
         "value_without_check_first_v": null,
         "packs_without_check_first": null,
         "cell_check": {
-          "session": "2026-12-25",
+          "session": "2026-12-31",
           "limit_mv": 100,
           "basis": "end readings of each pack's latest storage run with an end reading (advice only)",
           "pairs": [],
@@ -1633,8 +1633,8 @@
         },
         "ir_match": {
           "basis": "performance note only: average cell IR (mΩ) from single-pack storage runs against the median of this board's packs that ran the same night, over the last 3 storage nights",
-          "session": "2026-12-25",
-          "board_median_mohm": 2.854,
+          "session": "2026-12-31",
+          "board_median_mohm": 2.9,
           "note_pct": 25,
           "strong_note_pct": 35,
           "nights_needed": 2,
@@ -1642,9 +1642,9 @@
           "packs": [
             {
               "label": "C3-P1",
-              "avg_mohm": 2.833,
-              "session": "2026-12-25",
-              "pct_off": -0.7,
+              "avg_mohm": 2.883,
+              "session": "2026-12-31",
+              "pct_off": -0.6,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1652,9 +1652,9 @@
             },
             {
               "label": "C3-P2",
-              "avg_mohm": 3.083,
-              "session": "2026-12-25",
-              "pct_off": 8.0,
+              "avg_mohm": 2.917,
+              "session": "2026-12-31",
+              "pct_off": 0.6,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1662,9 +1662,9 @@
             },
             {
               "label": "C3-P3",
-              "avg_mohm": 2.983,
-              "session": "2026-12-25",
-              "pct_off": 4.5,
+              "avg_mohm": 2.867,
+              "session": "2026-12-31",
+              "pct_off": -1.1,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1672,9 +1672,9 @@
             },
             {
               "label": "C3-P4",
-              "avg_mohm": 2.875,
-              "session": "2026-12-25",
-              "pct_off": 0.7,
+              "avg_mohm": 3.15,
+              "session": "2026-12-31",
+              "pct_off": 8.6,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1682,9 +1682,9 @@
             },
             {
               "label": "C3-P5",
-              "avg_mohm": 2.45,
-              "session": "2026-12-25",
-              "pct_off": -14.2,
+              "avg_mohm": 2.817,
+              "session": "2026-12-31",
+              "pct_off": -2.9,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1692,9 +1692,9 @@
             },
             {
               "label": "C3-P6",
-              "avg_mohm": 2.4,
-              "session": "2026-12-25",
-              "pct_off": -15.9,
+              "avg_mohm": 3.083,
+              "session": "2026-12-31",
+              "pct_off": 6.3,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1728,24 +1728,22 @@
       "last_rule_b_over": [],
       "last_rule_b_basis": "no parallel board night recorded yet for this series",
       "outlook_rule_b": {
-        "value_v": 0.007,
+        "value_v": 0.008,
         "packs": [
           "C4-P1",
           "C4-P2",
           "C4-P3",
-          "C4-P4",
-          "C4-P5",
-          "C4-P6"
+          "C4-P4"
         ],
         "basis": "pack voltage at the end of each pack's latest storage run with an end reading (advice only)",
-        "session": "2026-12-25",
+        "session": "2026-12-31",
         "limit_v": 0.6,
         "call": "GO",
         "check_first": [],
         "value_without_check_first_v": null,
         "packs_without_check_first": null,
         "cell_check": {
-          "session": "2026-12-25",
+          "session": "2026-12-31",
           "limit_mv": 100,
           "basis": "end readings of each pack's latest storage run with an end reading (advice only)",
           "pairs": [],
@@ -1753,8 +1751,8 @@
         },
         "ir_match": {
           "basis": "performance note only: average cell IR (mΩ) from single-pack storage runs against the median of this board's packs that ran the same night, over the last 3 storage nights",
-          "session": "2026-12-25",
-          "board_median_mohm": 3.016,
+          "session": "2026-12-31",
+          "board_median_mohm": 2.966,
           "note_pct": 25,
           "strong_note_pct": 35,
           "nights_needed": 2,
@@ -1762,9 +1760,9 @@
           "packs": [
             {
               "label": "C4-P1",
-              "avg_mohm": 3.033,
-              "session": "2026-12-25",
-              "pct_off": 0.5,
+              "avg_mohm": 2.883,
+              "session": "2026-12-31",
+              "pct_off": -2.8,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1772,9 +1770,9 @@
             },
             {
               "label": "C4-P2",
-              "avg_mohm": 2.583,
-              "session": "2026-12-25",
-              "pct_off": -14.4,
+              "avg_mohm": 3.05,
+              "session": "2026-12-31",
+              "pct_off": 2.8,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1782,9 +1780,9 @@
             },
             {
               "label": "C4-P3",
-              "avg_mohm": 3.0,
-              "session": "2026-12-25",
-              "pct_off": -0.5,
+              "avg_mohm": 2.8,
+              "session": "2026-12-31",
+              "pct_off": -5.6,
               "nights_checked": 3,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
@@ -1792,10 +1790,10 @@
             },
             {
               "label": "C4-P4",
-              "avg_mohm": 2.883,
-              "session": "2026-12-25",
-              "pct_off": -4.4,
-              "nights_checked": 1,
+              "avg_mohm": 3.133,
+              "session": "2026-12-31",
+              "pct_off": 5.6,
+              "nights_checked": 2,
               "nights_over_25_pct": 0,
               "nights_over_35_pct": 0,
               "flag": "ok"
@@ -1891,28 +1889,28 @@
     "basis": "lifetime_storage_cycles_per_pack",
     "suggestion_only": true,
     "status": "ok",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-31",
     "pick": [
       "C4",
       "C3"
     ],
-    "reason": "Fewest cycles per pack: C4 11.8, C3 14.0 vs C1 17.2, C2 17.5.",
+    "reason": "Fewest cycles per pack: C4 12.5, C3 15.0 vs C1 17.2, C2 17.5.",
     "sets": [
       {
         "series": "C4",
         "packs": 6,
-        "lifetime_storage_cycles": 71,
-        "avg_cycles_per_pack": 11.8,
-        "last_flown": "2026-12-25",
+        "lifetime_storage_cycles": 75,
+        "avg_cycles_per_pack": 12.5,
+        "last_flown": "2026-12-31",
         "eligible": true,
         "skip_reason": null
       },
       {
         "series": "C3",
         "packs": 6,
-        "lifetime_storage_cycles": 84,
-        "avg_cycles_per_pack": 14.0,
-        "last_flown": "2026-12-25",
+        "lifetime_storage_cycles": 90,
+        "avg_cycles_per_pack": 15.0,
+        "last_flown": "2026-12-31",
         "eligible": true,
         "skip_reason": null
       },
@@ -1981,7 +1979,7 @@
         "C4",
         "C1"
       ],
-      "reason": "Next-best pair: C4 11.8, C1 17.2.",
+      "reason": "Next-best pair: C4 12.5, C1 17.2.",
       "plan_if_flown": {
         "channels": [
           {

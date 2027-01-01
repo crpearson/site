@@ -515,6 +515,11 @@ export function LineChart({
                 const place =
                   index === lastShown && frac > 0.88
                     ? " x-label-end"
+                    : wide.length === 2 &&
+                        index === firstShown &&
+                        (lastShown + 0.5) / n > 0.88 &&
+                        lastShown - firstShown < 7
+                      ? " x-label-before-end"
                     : index === firstShown && frac < 0.08
                       ? " x-label-start"
                       : "";
