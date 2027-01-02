@@ -14,7 +14,9 @@ import { fileURLToPath } from "node:url";
  * Case-alias pages that only meta-refresh to the canonical URL are skipped;
  * the canonical page is checked.
  *
- * After the layout pass, /batteries/next-charge/ is opened again with JavaScript on.
+ * After the layout pass, /howtos/apex-evo-5-frame-assembly/ is scrolled so lazy
+ * images load, and every article <img> must have naturalWidth > 0.
+ * /batteries/next-charge/ is opened again with JavaScript on.
  * Set A, set B, all four, and C1+C3 are ticked, and the same overflow measure
  * runs on each. Then every exported HTML file is scanned for
  * 2603022837|cliff|pearson|chad. /batteries/next-charge/ is part of that scan.
@@ -299,6 +301,56 @@ for (const width of [1280, 390]) {
       });
       page = await context.newPage();
     }
+  }
+  await context.close().catch(() => {});
+}
+
+async function loadArticleImages(page) {
+  await page.evaluate(async () => {
+    const step = Math.max(320, Math.floor(window.innerHeight * 0.75));
+    const max = document.documentElement.scrollHeight;
+    for (let y = 0; y <= max; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => setTimeout(resolve, 40));
+    }
+    window.scrollTo(0, max);
+    const imgs = [...document.querySelectorAll(".howto img")];
+    await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
+  });
+}
+
+function articleImageProblems() {
+  const imgs = [...document.querySelectorAll(".howto img")];
+  if (!imgs.length) return ["HOWTO article has no images"];
+  return imgs.flatMap((img) => {
+    const src = img.getAttribute("src") || "(missing src)";
+    if (img.naturalWidth > 0 && img.naturalHeight > 0) return [];
+    return [`${src} naturalWidth ${img.naturalWidth}`];
+  });
+}
+
+for (const width of [1280, 390]) {
+  const context = await browser.newContext({
+    viewport: { width, height: 900 },
+    javaScriptEnabled: true,
+  });
+  const page = await context.newPage();
+  const route = "/howtos/apex-evo-5-frame-assembly/";
+  try {
+    const response = await Promise.race([
+      page.goto(`http://127.0.0.1:${port}${route}`, { waitUntil: "domcontentloaded", timeout: 8000 }),
+      deadline(10000),
+    ]);
+    if (!response || response.status() >= 400) {
+      failures.push(`${width}px ${route} HTTP ${response?.status() ?? "none"}`);
+    } else {
+      await Promise.race([loadArticleImages(page), deadline(20000)]);
+      const found = await Promise.race([page.evaluate(articleImageProblems), deadline(10000)]);
+      for (const problem of found) failures.push(`${width}px ${route} ${problem}`);
+      if (!found.length) console.log(`howto images loaded at ${width}px`);
+    }
+  } catch (error) {
+    failures.push(`${width}px ${route} image check failed: ${error.message.split("\n")[0]}`);
   }
   await context.close().catch(() => {});
 }

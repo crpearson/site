@@ -2672,6 +2672,7 @@ svg {
 
 .howto .page-head h1,
 .howto .panel-title,
+.howto .howto-video-title,
 .howto h3 {
   scroll-margin-top: 1.25rem;
 }
@@ -2711,6 +2712,18 @@ svg {
   min-width: 0;
 }
 
+.howto-video-title {
+  margin: 0 0 var(--space-3);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-h3);
+  letter-spacing: var(--tracking-head);
+  line-height: var(--leading-head);
+  text-transform: uppercase;
+}
+
 .howto-video video {
   display: block;
   width: 100%;
@@ -2741,7 +2754,9 @@ svg {
 }
 
 .howto-bom .md-body td:nth-child(2),
-.howto-bom .md-body th:nth-child(2) {
+.howto-bom .md-body th:nth-child(2),
+.howto-prints .md-body td:nth-child(2),
+.howto-prints .md-body th:nth-child(2) {
   white-space: nowrap;
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -2749,6 +2764,50 @@ svg {
 
 .howto-bom .md-body td:nth-child(1) {
   min-width: 9.5rem;
+}
+
+.howto-prints .md-body td:nth-child(1) {
+  min-width: 12.5rem;
+}
+
+.howto-prints table {
+  min-width: 56rem;
+}
+
+.howto-prints th,
+.howto-prints td {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.howto-prints td:nth-child(3) {
+  min-width: 8.75rem;
+}
+
+.howto-part-files {
+  display: block;
+  margin-top: 0.2rem;
+}
+
+.howto-part-thumb {
+  display: block;
+  width: 4.5rem;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: #f4f1ea;
+}
+
+.howto-prints .howto-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.howto-prints a.howto-download {
+  margin-top: 0;
 }
 
 .howto .md-body {
