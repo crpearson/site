@@ -7,6 +7,7 @@ import {
   APEX_EVO_FRAME_COPY,
   APEX_EVO_FRAME_SLUG,
   APEX_EVO_FRAME_VIDEO,
+  APEX_EVO_PRINTED_PARTS_VIDEO,
   parseApexEvoFrameHowto,
 } from "@/lib/howto";
 
@@ -14,6 +15,8 @@ export const metadata: Metadata = {
   title: APEX_EVO_FRAME_COPY.title,
   description: APEX_EVO_FRAME_COPY.summary,
 };
+
+const VIDEOS = [APEX_EVO_FRAME_VIDEO, APEX_EVO_PRINTED_PARTS_VIDEO] as const;
 
 export default function ApexEvoFrameHowtoPage() {
   const markdown = readFileSync(
@@ -34,26 +37,36 @@ export default function ApexEvoFrameHowtoPage() {
         </h1>
         <p className="howto-lead">{APEX_EVO_FRAME_COPY.intro}</p>
       </header>
-      <div className="howto-video">
-        <video
-          controls
-          playsInline
-          preload="metadata"
-          poster={APEX_EVO_FRAME_VIDEO.poster}
-          width={APEX_EVO_FRAME_VIDEO.width}
-          height={APEX_EVO_FRAME_VIDEO.height}
-        >
-          <source src={APEX_EVO_FRAME_VIDEO.src} type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </div>
+      {VIDEOS.map((video) => (
+        <div className="howto-video" key={video.src}>
+          <h2 className="howto-video-title">{video.label}</h2>
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster={video.poster}
+            width={video.width}
+            height={video.height}
+            aria-label={video.label}
+          >
+            <source src={video.src} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      ))}
       <div className="howto-note">
         <p>{APEX_EVO_FRAME_COPY.note}</p>
         <p>{APEX_EVO_FRAME_COPY.music}</p>
       </div>
-      <div className="howto-sections howto-bom">
+      <div className="howto-sections">
         {doc.sections.map((section) => (
-          <Panel key={section.id} title={section.title} titleId={section.id} accent="copper">
+          <Panel
+            key={section.id}
+            title={section.title}
+            titleId={section.id}
+            accent="copper"
+            className={section.title === "Bill of materials" ? "howto-bom" : "howto-prints"}
+          >
             <div className="md-body" dangerouslySetInnerHTML={{ __html: section.html }} />
           </Panel>
         ))}
